@@ -5,6 +5,8 @@ The Monte Carlo simulation of radio emission due to the Askaryan effect from in-
 3. signal propagation
 4. detector simulation
 
+_(The numbering follows the temporal structure of the physical processes. In a MC simulation the sequence will be different and not completely linear, e.g., we need to calculate the ray path before calling the signal generation module. And after we have the calculated the signal, we call the signal generation module again to calculate the signal attenuation along the path.)_
+
 These four modules are complemented by a set of utility classes that can be accessed by all four modules such as 
 * ice model (or in general the model of the medium, so that the simulation can also be used e.g. for Moon regolith)
 * signal attenuation model
