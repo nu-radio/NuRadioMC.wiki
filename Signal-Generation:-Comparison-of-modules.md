@@ -10,3 +10,15 @@ The following plots shows the comparison with ZHS for different cherenkov angles
 ![JCH/AC ZHS comparison](https://github.com/nu-radio/NuRadioMC/blob/master/SignalGen/tests/plots/AskaryanZHS_1.0deg.png)
 ![JCH/AC ZHS comparison](https://github.com/nu-radio/NuRadioMC/blob/master/SignalGen/tests/plots/AskaryanZHS_2.5deg.png)
 
+# Askaryan module depenencies
+## dependence on viewing angle for hadronic shower
+![](https://github.com/nu-radio/NuRadioMC/blob/master/SignalGen/tests/plots/AskaryanModule_E1.0e%2B16eV_R1000m_EMFalse_LPMFalse.png)
+## dependence on viewing angle for EM showers without LPM
+![](https://github.com/nu-radio/NuRadioMC/blob/master/SignalGen/tests/plots/AskaryanModule_E1.0e%2B16eV_R1000m_EMTrue_LPMFalse.png)
+## dependence on viewing angle for EM showers wit LPM
+![](https://github.com/nu-radio/NuRadioMC/blob/master/SignalGen/tests/plots/AskaryanModule_E1.0e%2B16eV_R1000m_EMTrue_LPMTrue.png)
+
+## dependence on distance for hadronic shower
+![](https://github.com/nu-radio/NuRadioMC/blob/master/SignalGen/tests/plots/AskaryanModule_E1.0e+16eV_dOmega0.0_EMFalse_LPMFalse.png)
+![](https://github.com/nu-radio/NuRadioMC/blob/master/SignalGen/tests/plots/AskaryanModule_E1.0e+16eV_dOmega2.5_EMFalse_LPMFalse.png)
+
