@@ -1,5 +1,7 @@
 Welcome to the NuRadioMC wiki!
 
+If you are new to NuRadioMC check out our [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial).
+
 # Installation and dependencies
 
 NuRadioMC requires python 2.7 (we are working on compatibility with python 3.0) and the usual scientific python libraries (numpy etc.).
