@@ -84,6 +84,13 @@ python T02RunSimulation.py 1e18_n1e4.hdf5 surface_station_1GHz.json config.yaml 
 which takes 71 seconds on my laptop and leads to 29 triggered events.
 
 #### more details: The detector description
+The detector is defined in a JSON file and allows you to specify every detail of your detector that can have a relevance for the simulation or later reconstruction. For our simple example though, it contains many parameters that we don't need to worry about, e.g. details about the ADC, so just ignore those fields. The file `surface_station_1GHz.json` defines a 'surface station' consisting of 4 downward pointing LPDAs at -2m depth and 4 bicone antennas at -5m depth.
+
+TODO: add detailed description of detector file
+
+#### more details: The config file
+An overview of all parameters can be found in the default config file [config_default](https://github.com/nu-radio/NuRadioMC/blob/master/simulation/config_default.yaml). Everything defined in the local configuration file `config.yaml` will override the default parameters. The config file uses the YAML format, an easy to use and human readable format. It is similar to JSON but easier to type down. 
+In this example we just adjust the effective bandwidth to 420 MHz. 
 
 ### Visualization of results
 NuRadioMC comes with a visualization tools. To produce the typical debugging plots of an effective volume simulation execute
