@@ -17,7 +17,7 @@ git clone https://github.com/nu-radio/NuRadioMC.git
 git clone https://github.com/nu-radio/NuRadioReco.git
 git clone https://github.com/cg-laser/radiotools.git
 ```
-and make sure that you have all dependencies installed (see [here](https://github.com/nu-radio/NuRadioReco/wiki)  and [here](https://github.com/nu-radio/NuRadioMC/wiki) for details). For most people, just executing the following line should install all required python dependencies
+and make sure that you have all dependencies installed (see [here](https://github.com/nu-radio/NuRadioReco/wiki)  and [here](https://github.com/nu-radio/NuRadioMC/wiki) for details). For most people, just executing the following line will install all required python dependencies
 ```sh
 pip install tinydb tinydb-serialization pyyaml
 ```
