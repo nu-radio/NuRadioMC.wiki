@@ -25,9 +25,9 @@ pip install tinydb tinydb-serialization pyyaml
 ### Setting up the environment
 So that `NuRadioMC` can find the other packages, we need to add them to the environment variable `$PYTHONPATH`. On a sh/bash shell (I you are using something different you already know how to do it anyway) do:
 ```sh
-export PYTHONPATH:$HOME/software/NuRadioMC:$PYTHONPATH
-export PYTHONPATH:$HOME/software/NuRadioReco:$PYTHONPATH
-export PYTHONPATH:$HOME/software/radiotools:$PYTHONPATH
+export PYTHONPATH=$HOME/software/NuRadioMC:$PYTHONPATH
+export PYTHONPATH=$HOME/software/NuRadioReco:$PYTHONPATH
+export PYTHONPATH=$HOME/software/radiotools:$PYTHONPATH
 ```
 where you need to exchange `$HOME/software` with whatever directory you chose. 
 
