@@ -91,3 +91,11 @@ for f in $(ls *.sh); do qsub $f; done;
 
 4. **Merge individual hdf5 output files**
 
+It is often more convenient to work with a single output file (per energy). Each individual hdf5 file is typically small, hence, merging the simulation result back into a single file is convenient. NuRadioMC comes with the tools to do that. One thing that needs special consideration is that by default only triggered events are saved in the output file. To be able to calculate the effective volume, we need to keep track of the total number of simulated events, which is stored in the attribute 'n_events'. Therefore, third-party merging tools can't be used out of the box. The NuRadioMC merging tool automatically calculates the sum from all individual files, so that the merged file contains the correct total event count. 
+
+To merge all files execute
+
+```bash
+python ../NuRadioMC/utilities/merge_hdf5.py /path/to/my/output/files/
+```
+
