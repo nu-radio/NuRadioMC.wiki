@@ -15,7 +15,7 @@ generate_eventlist_cylinder('/pub/arianna/NuRadioMC/input/1e18/1e18_n1e6.hdf5',
 ```
 This script will create 100 hdf5 input files with filename `1e18_n1e6.hdf5.part0001` till `1e18_n1e6.hdf5.part0100`.
 
-2. **Generate job *.sh scripts**
+2. **Generate job \*.sh scripts**
 
 Most job schedulers require a bash script that sets the environment and executes the software. In the following script, the details of the NuRadioMC simulation are specified (python steering script, config, detector description, ...) and for each input file on job script is created. 
 
