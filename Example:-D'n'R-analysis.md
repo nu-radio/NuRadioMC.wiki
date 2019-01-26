@@ -116,9 +116,59 @@ C1 = ((A_1 >= 3 * Vrms) or (A_1 >= 3 * Vrms)) and ((A_1 >= 2 * Vrms) and (A_1 >=
 
 Then the D'n'R efficiency is given by
 sum(C1)/sum(C3)
-where the sum is over all simulated events. We do this calculation for each simulated antenna and find the following energy and depth dependent result:
+where the sum is over all simulated events. We do this calculation for each simulated antenna. The corresponding Python code is just a couple of lines
+```python
+fin = h5py.File(args.inputfilename, 'r')
 
+weights = np.array(fin['weights'])
+n_events = fin.attrs['n_events']
+Vrms = fin.attrs['Vrms']
 
+depths = np.array(fin.attrs['antenna_positions'])[:, 2]
+print("simulated depths ", depths)
+
+eff1 = np.zeros_like(depths)
+eff2 = np.zeros_like(depths)
+eff3 = np.zeros_like(depths)
+
+for iD, depth in enumerate(depths):
+    As = np.array(fin['max_amp_ray_solution'][:,iD])
+    mask = np.isnan(As[:, 0]) | np.isnan(As[:, 1])
+    As = As[~mask]
+    Ts = np.array(fin['travel_times'][:, iD])[~mask]
+    dTs = np.abs(Ts[:, 1] - Ts[:, 0])
+    C3 = (As[:, 0] >= 3 * Vrms) | (As[:, 1] >= 3 * Vrms)
+    
+    C1 = ((As[:, 0] >= 3 * Vrms) | (As[:, 1] >= 3 * Vrms)) & ((As[:, 0] >= 2 * Vrms) & (As[:, 1] >= 2 * Vrms)) & (dTs < 430 * units.ns)
+    C2 = ((As[:, 0] >= 3 * Vrms) & (As[:, 1] >= 3 * Vrms)) & (dTs < 430 * units.ns)
+    C4 = ((As[:, 0] >= 4 * Vrms) & (As[:, 1] >= 4 * Vrms)) & (dTs < 430 * units.ns)
+    
+    eff1[iD] = np.sum(weights[~mask][C1])/ np.sum(weights[~mask][C3])
+    eff2[iD] = np.sum(weights[~mask][C2])/ np.sum(weights[~mask][C3])
+    eff3[iD] = np.sum(weights[~mask][C4])/ np.sum(weights[~mask][C3])
+    
+     
+fig, (ax) = plt.subplots(1, 1)
+sort_mask = np.argsort(depths)
+ax.plot(depths[sort_mask], eff1[sort_mask], 'o-', label='one pulse > 3 sigma, one pulse > 2 sigma')
+ax.plot(depths[sort_mask], eff2[sort_mask], "d--", label="both pulses > 3 sigma")
+ax.plot(depths[sort_mask], eff3[sort_mask], "^:", label="both pulses > 4 sigma")
+ax.set_xlim(0, -100)
+ax.set_ylim(0, 1)
+ax.set_xlabel("depth [m]")
+ax.set_ylabel("efficiency")
+ax.set_title("neutrino energy {:.2g}eV".format(np.array(fin['energies']).mean()))
+ax.legend()
+fig.tight_layout()
+fig.savefig("{}.png".format(os.path.basename(args.inputfilename)))
+plt.show()
+```
+The full file can be found [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/studies/deltaT/A01analyse_simulation.py). 
+
+If this analysis is performed with 10 million input events per energy bin, the following results are obtained:
+
+1e17.0eV_1e+07.hdf5.png
+1e18.0eV_1e+07.hdf5.png
 
 
 
