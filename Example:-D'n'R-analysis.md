@@ -7,3 +7,119 @@ There are several effects that influence the efficiency of detecting both pulses
 * The different ray paths correspond to different launch angles of the signal. This results in a strong modulation of the amplitude of the Askaryan signal as it corresponds to different viewing angles.
 * The antenna has a different sensitivity to different incoming signal directions. 
 * The two ray paths have different propagation distances and potentially propagate through ice with different attenuation lengths. 
+
+In the following we describe how to simulate the D'n'R detection efficiency with NuRadioMC and explain the relevant parts of the code. The full code of this example can be found in [NuRadioMC/studies/deltaT](https://github.com/nu-radio/NuRadioMC/tree/master/NuRadioMC/studies/deltaT).
+
+## Setup of detector 
+The D'n'R efficiency depends on the depth of an antenna, hence, we want to define a detector with several antennas of the same kind at different depths. As antenna type we choose a bicone antenna as used by the ARA experiment as such an antenna is sensitive to the dominant vertical polarization, fits into narrow boreholes, and has very little signal dispersion which helps to measure the time difference between the two pules. 
+
+The following JSON defines a corresponding detector with a vertically oriented bicone antenna every 10m (see [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/studies/deltaT/detector/string_to_100m.json) the full file):
+
+```JSON
+{
+    "channels": {
+	"1": {
+	    "ant_orientation_phi": 0.0,
+	    "ant_orientation_theta": 0.0,
+	    "ant_position_x": 0.0,
+	    "ant_position_y": 0.0,
+	    "ant_position_z": -10.0,
+	    "ant_rotation_phi": 90.0,
+	    "ant_rotation_theta": 90.0,
+	    "ant_type": "bicone_v8",
+	    "channel_id": 0,
+           ...	    
+	},
+	"2": {
+	    "ant_orientation_phi": 0.0,
+	    "ant_orientation_theta": 0.0,
+	    "ant_position_x": 0.0,
+	    "ant_position_y": 0.0,
+	    "ant_position_z": -20.0,
+	    "ant_rotation_phi": 90.0,
+	    "ant_rotation_theta": 90.0,
+	    "ant_type": "bicone_v8",
+	    "channel_id": 1,
+           ...	    
+	},
+        ...
+        "10": {
+	    "ant_orientation_phi": 0.0,
+	    "ant_orientation_theta": 0.0,
+	    "ant_position_x": 0.0,
+	    "ant_position_y": 0.0,
+	    "ant_position_z": -100.0,
+	    "ant_rotation_phi": 90.0,
+	    "ant_rotation_theta": 90.0,
+	    "ant_type": "bicone_v8",
+	    "channel_id": 9,
+           ...
+	}
+    },
+    "stations": {
+	"1": {
+	   ...
+	    "pos_site": "southpole"
+	}
+    }
+}
+```
+We also specified that the station is located at the South Pole so that an appropriate ice model is used. 
+
+## generate list of input files
+It does make sense to study the D'n'R efficiency as a function of neutrino energy. Hence, we can use the same script to generate the input event list as in the [effective volume simulation tutorial. ](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial).
+
+## setup detector simulation
+
+So far we discussed how to simulate the detector response and how to simulate the trigger (see [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial)). In the detector simulation, all signals that reach the antenna from the different ray path solutions, are combined into a single voltage trace on which the trigger condition is determined. However, for the D'n'R study, we not only need to determine if the detector could observer/trigger a certain event, but also if both pulses are visible. Hence, we wrote a dedicated _NuRadioReco_ module called _calculateAmplitudePerRaySolution_ which simulates the antenna response to each pulse separately and calculates and saves the resulting maximum amplitude. Hence, we can calculate afterwards if a triggered events has two visible pulses. 
+
+The relevant parts of the detector simulation are (the full file is available [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/studies/deltaT/E01detector_simulation.py)):
+
+```python
+class mySimulation(simulation.simulation):
+    def _detector_simulation(self):
+        calculateAmplitudePerRaySolution.run(self._evt, self._station, self._det)
+        # save amplitudes per ray tracing solution to hdf5 data output
+        if('max_amp_ray_solution' not in self._mout):
+            self._mout['max_amp_ray_solution'] = np.zeros((self._n_events, self._n_antennas, 2)) * np.nan
+        for sim_channel in self._station.get_sim_station().iter_channels():
+            for iCh2, sim_channel2 in enumerate(sim_channel):
+                channel_id = sim_channel2.get_id()
+                self._mout['max_amp_ray_solution'][self._iE, channel_id, iCh2] = sim_channel2.get_parameter(
+                    chp.maximum_amplitude_envelope) 
+                
+        # start detector simulation
+        efieldToVoltageConverterPerChannel.run(self._evt, self._station, self._det)  # convolve efield with antenna pattern
+        # downsample trace back to detector sampling rate
+        channelResampler.run(self._evt, self._station, self._det, sampling_rate=1. / self._dt)
+        # bandpass filter trace, the upper bound is higher then the sampling rate which makes it just a highpass filter
+        channelBandPassFilter.run(self._evt, self._station, self._det, passband=[80 * units.MHz, 1000 * units.GHz],
+                                  filter_type='butter', order=2)
+        channelBandPassFilter.run(self._evt, self._station, self._det, passband=[0, 500 * units.MHz],
+                                  filter_type='butter', order=10)
+        triggerSimulator.run(self._evt, self._station, self._det,
+                             threshold=2 * self._Vrms,
+                             triggered_channels=None,
+                             number_concidences=1,
+                             trigger_name='pre_trigger_2sigma')
+```
+As trigger condition we choose a simple threshold trigger of 2 Vrms that runs on all channels/antennas independently. 
+
+## Run NuRadioMC simulation
+Now the NuRadioMC simulation needs to be run following the instructions from [here](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial#running-the-simulation) and [here](https://github.com/nu-radio/NuRadioMC/wiki/Running-on-a-cluster).
+
+## Analysis of NuRadioMC simulation
+We assume that all events that produce at least a 3 sigma (3 x Vrms) signal can be detected. For the seconds pulse the requirement can be reduced to a somewhat smaller signal of 2 sigma. Furthermore, we require that the time difference between the two pulses is smaller than 430 ns which corresponds to a typical recored length. Hence, we calculate the two conditions for each event. 
+C_3 = A_1 >= 3 Vrms or A_2 >= 3 Vrms
+and 
+C1 = ((A_1 >= 3 * Vrms) or (A_1 >= 3 * Vrms)) and ((A_1 >= 2 * Vrms) and (A_1 >= 2 * Vrms)) and (dT < 430 ns)
+
+Then the D'n'R efficiency is given by
+sum(C1)/sum(C3)
+where the sum is over all simulated events. We do this calculation for each simulated antenna and find the following energy and depth dependent result:
+
+
+
+
+
+
