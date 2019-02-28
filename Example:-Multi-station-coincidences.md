@@ -1,9 +1,8 @@
 In this example we calculate the probability to measure the same neutrino in multiple stations. For a discovery detector, one objective is a large sensitivity which means that stations need to be separated far enough to minimize station coincidences. Here, we show how this can be studied as a function of station separation and antenna depth with NuRadioMC.
 
 # 1st step: Generation of detector layout
-We consider two simplified detectors. The first one is a surface oriented station consisting of LPDAs and dipoles. To save computing time, we only simulate two orthogonally oriented horizontal LPDAs at 2m depth and one dipole at 5m depth to cover all signal polarizations. The second one is a deep detector, approximated with a single dipole antenna at 50m depth. 
+We consider two simplified detectors. The first one is a surface oriented station consisting of LPDAs and dipoles. To save computing time, we only simulate two orthogonally oriented horizontal LPDAs at 2m depth and one dipole at 5m depth to cover all signal polarizations. The second one is a deep detector, approximated with a single dipole antenna at 50m depth. We combine the four antennas into a single station:
 
-We first define a the layout of a single station
 ```JSON
 {
     "channels": {
@@ -84,7 +83,7 @@ We first define a the layout of a single station
     }
 }
 ```
-and then use a Python script to generate a x-y grid of stations. 
+and then use a Python script to generate a x-y grid of stations. We place stations symmetrically on a cross with distances to the central station ranging from 100m to 1.5 km. In principle, we would have needed to simulate a full 2D grid for every distance that we wanted to test, because there might be cases where not the nearest neighbors triggered but the next-to nearest neighbors or stations even further out. However, as this will strongly increase computing time (which scales linearly with the number of channels) we ignore this small second order effect. Our analysis will show that the coincidence rate will drop quickly if the separation between stations is doubled. Hence, the coincidence rate is dominated by the nearest neighbors which justifies our approximation. 
 ```python
 import copy
 import json
@@ -112,3 +111,76 @@ with open("single_position.json") as fin:
         json.dump(detector_full, fout, indent=4, separators=(',', ': '))
 ```
 Simulating such a detector will allow to determine the probability that the central station at (0,0) measured a signal in coincidence with any of its surrounding stations of a certain distance. 
+
+# Detector simulation
+We define the typical detector simulation, apply a bandpass filter from 80 - 500 MHz to mimic a typical amplifier response, and run a simple threshold trigger that saves all events where one channel has a signal above 1xVrms. This trigger is chosen to obtain a rough preselection that could fulfill the coincidence criterion. 
+
+```python
+
+def detector_simulation(evt, station, det, dt, Vrms):
+    # start detector simulation
+    efieldToVoltageConverterPerChannel.run(evt, station, det)  # convolve efield with antenna pattern
+    # downsample trace back to detector sampling rate
+    channelResampler.run(evt, station, det, sampling_rate=1. / dt)
+    # bandpass filter trace, the upper bound is higher then the sampling rate which makes it just a highpass filter
+    channelBandPassFilter.run(evt, station, det, passband=[80 * units.MHz, 500 * units.MHz],
+                              filter_type='butter10')
+    triggerSimulator.run(evt, station, det,
+                         threshold=1 * Vrms,
+                         triggered_channels=None,
+                         number_concidences=1,
+                         trigger_name='pre_trigger_1sigma'
+```
+# Running the simulation
+We study the multi-station coincidences for different neutrino energies. Hence, we generate separate input event lists per fixed neutrino energy as described in the [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial). We then run the NuRadioMC simulation on all input events with the detector simulation and layout described above.
+
+# Analyzing the output
+The NuRadioMC output is available in one hdf5 file per simulated neutrino energy. (If the data set was split up in small files to run it simultaneously on a cluster, the hdf5 needs to be merged first as describe [here](https://github.com/nu-radio/NuRadioMC/wiki/Running-on-a-cluster). 
+
+Part of the output file is the maximum amplitude of each channel of each event stored in a two dimensional array. This allows a quick calculation of the coincidence requirements. We first check if the central station fulfilled the trigger condition which we assume to be a signal above 3xVrms in any channel. Then, for each simulated distance, we select the channels corresponding to this distance and check if any channel fulfills the trigger condition. The coincidence rate is then given by the ratio of events where both the central station and any of its nearest neighbors triggered, divided by the number of triggers of the central station alone. 
+
+This calculation is done with the following Python code
+```python
+...
+fig, ax = plt.subplots(1, 1)
+for iF, filename in enumerate(sorted(glob.glob("*.hdf5"))):
+
+    fin = h5py.File(filename)
+    with open('det.json', 'w') as fout:
+        fout.write(fin.attrs['detector'])
+        fout.close()
+    det = detector.Detector(json_filename="det.json")
+    max_amps_env = np.array(fin['maximum_amplitudes_envelope'])
+
+    xs = np.zeros(max_amps_env.shape[0])
+    ys = np.zeros(max_amps_env.shape[0])
+    coincidence_fractions = np.zeros(max_amps_env.shape[0])
+
+    triggered_near = np.any(max_amps_env[:, 0:3] > (3 * Vrms), axis=1)  # triggered any LPDA or dipole of the center station
+    triggered = np.zeros((max_amps_env.shape[0], max_amps_env.shape[1] / 4)) # create empy array of shape (n events, n stations) (we had 4 antennas per station)
+    # loop through all stations with different distances (which is just the total number of channels divided by 4)
+    for i in range(det.get_number_of_channels(101) / 4):
+        # select the 2 LPDA + 1 dipole channel and check if they fulfill the trigger condition
+        triggered[:, i] = np.any(max_amps_env[:, i * 4:(i * 4 + 3)] > (3 * Vrms), axis=1)
+        # get their position
+        xs[i] = np.abs(det.get_relative_position(101, i * 4)[0])
+        ys[i] = np.abs(det.get_relative_position(101, i * 4)[1])
+    # loop through all simulated distances
+    for i, x in enumerate(np.unique(xs)):
+        mask = (xs == x) & (ys == x)  # select all stations corresponding to this distance
+        # calculate coincidence fraction
+        coincidence_fractions[i] = 1. * np.sum(np.any(triggered[:, mask], axis=1) & triggered_near) / np.sum(triggered_near)
+
+    ax.plot(np.unique(xs), coincidence_fractions, php.get_marker2(iF)+'-', label="E = {:.2g}".format(fin.attrs['Emin']))
+ax.set_xlabel("distance [m]")
+ax.set_ylabel("coincidence fraction")
+ax.set_title("surface antennas")
+ax.semilogy(True)
+ax.legend()
+fig.tight_layout()
+fig.savefig("coincidences.png")
+plt.show()
+```
+
+
+
