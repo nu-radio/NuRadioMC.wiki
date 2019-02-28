@@ -147,7 +147,10 @@ def detector_simulation(evt, station, det, dt, Vrms):
                          trigger_name='pre_trigger_1sigma'
 ```
 # 3rd Running the simulation
-We study the multi-station coincidences for different neutrino energies. Hence, we generate separate input event lists per fixed neutrino energy as described in the [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial). We then run the NuRadioMC simulation on all input events with the detector simulation and layout described above.
+The next step is to generate the input event lists and to run the simulation. As we study the multi-station coincidences for different neutrino energies, we generate separate input event lists per fixed neutrino energy as described in the [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial). 
+
+If many similar studies are performed, a significant gain in computing time can be achieved with the following trick: We first run a simulation with a single station at (x,y) = (0,0) and a low trigger threshold. Then, we use the output of the pre-simulation as the input of this study. Hence, we only need to simulate a reduced event data set, and don't spend a lot of computing time on simulating events that don't trigger the central station. 
+
 
 # 4th Analyzing the output
 The NuRadioMC output is available in one hdf5 file per simulated neutrino energy. (If the data set was split up in small files to run it simultaneously on a cluster, the hdf5 needs to be merged first as describe [here](https://github.com/nu-radio/NuRadioMC/wiki/Running-on-a-cluster)). 
