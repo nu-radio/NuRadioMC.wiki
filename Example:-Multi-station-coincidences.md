@@ -85,3 +85,30 @@ We first define a the layout of a single station
 }
 ```
 and then use a Python script to generate a x-y grid of stations. 
+```python
+import copy
+import json
+
+with open("single_position.json") as fin:
+    detector_single = json.load(fin)
+    
+    detector_full ={}
+    detector_full['stations'] = detector_single['stations'] 
+    detector_full['channels'] = {} 
+    i = -1
+    distances = [0, 100, 250, 500, 750, 1000, 1250, 1500]
+    for x in distances:
+        for y in distances:
+            for sign in [-1, 1]:
+                for channel in detector_single['channels'].values():
+                    i += 1
+                    channel = copy.copy(channel)
+                    channel['ant_position_x'] += (x * sign)
+                    channel['ant_position_y'] += (y * sign)
+                    channel['channel_id'] = i
+                    detector_full['channels'][str(i+1)] = channel
+            
+    with open('horizontal_spacing_detector.json', 'w') as fout:
+        json.dump(detector_full, fout, indent=4, separators=(',', ': '))
+```
+Simulating such a detector will allow to determine the probability that the central station at (0,0) measured a signal in coincidence with any of its surrounding stations of a certain distance. 
