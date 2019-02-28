@@ -83,7 +83,9 @@ We consider two simplified detectors. The first one is a surface oriented statio
     }
 }
 ```
-and then use a Python script to generate a x-y grid of stations. We place stations symmetrically on a cross with distances to the central station ranging from 100m to 1.5 km. In principle, we would have needed to simulate a full 2D grid for every distance that we wanted to test, because there might be cases where not the nearest neighbors triggered but the next-to nearest neighbors or stations even further out. However, as this will strongly increase computing time (which scales linearly with the number of channels) we ignore this small second order effect. Our analysis will show that the coincidence rate will drop quickly if the separation between stations is doubled. Hence, the coincidence rate is dominated by the nearest neighbors which justifies our approximation. 
+and then use a Python script to generate a x-y grid of stations. In principle, we would have needed to simulate a full 2D grid for every station separation distance that we wanted to test, because there might be cases where not the nearest neighbors triggered but the next-to nearest neighbors or stations even further out. However, as this will strongly increase computing time (which scales linearly with the number of channels) we ignore this small second order effect. Our analysis will show that the coincidence rate will drop quickly if the separation between stations is doubled. Hence, the coincidence rate is dominated by the nearest neighbors which justifies our approximation. Hence, for every station separation distance, we place consider only the eight nearest stations around the central station as illustrated in Fig.?. 
+
+The following scripts generates the json detector description.
 ```python
 import copy
 import json
@@ -93,26 +95,39 @@ with open("single_position.json") as fin:
     
     detector_full ={}
     detector_full['stations'] = detector_single['stations'] 
-    detector_full['channels'] = {} 
+    detector_full['channels'] = {}
+    # insert station at center
     i = -1
-    distances = [0, 100, 250, 500, 750, 1000, 1250, 1500]
-    for x in distances:
-        for y in distances:
-            for sign in [-1, 1]:
+    for channel in detector_single['channels'].values():
+        i += 1
+        channel = copy.copy(channel)
+        channel['channel_id'] = i
+        detector_full['channels'][str(i+1)] = channel
+    
+    distances = [100, 250, 500, 750, 1000, 1250, 1500]
+    xx = [0]
+    yy = [0]
+    for d in distances:
+        for x in [-d, 0, d]:
+            for y in [-d, 0, d]:
+                if(x == 0 and y == 0):
+                    continue
                 for channel in detector_single['channels'].values():
                     i += 1
                     channel = copy.copy(channel)
-                    channel['ant_position_x'] += (x * sign)
-                    channel['ant_position_y'] += (y * sign)
+                    channel['ant_position_x'] += (x)
+                    channel['ant_position_y'] += (y)
                     channel['channel_id'] = i
                     detector_full['channels'][str(i+1)] = channel
+                    xx.append(x)
+                    yy.append(y)
             
     with open('horizontal_spacing_detector.json', 'w') as fout:
         json.dump(detector_full, fout, indent=4, separators=(',', ': '))
 ```
 Simulating such a detector will allow to determine the probability that the central station at (0,0) measured a signal in coincidence with any of its surrounding stations of a certain distance. 
 
-# Detector simulation
+# 2nd Detector simulation
 We define the typical detector simulation, apply a bandpass filter from 80 - 500 MHz to mimic a typical amplifier response, and run a simple threshold trigger that saves all events where one channel has a signal above 1xVrms. This trigger is chosen to obtain a rough preselection that could fulfill the coincidence criterion. 
 
 ```python
@@ -131,11 +146,11 @@ def detector_simulation(evt, station, det, dt, Vrms):
                          number_concidences=1,
                          trigger_name='pre_trigger_1sigma'
 ```
-# Running the simulation
+# 3rd Running the simulation
 We study the multi-station coincidences for different neutrino energies. Hence, we generate separate input event lists per fixed neutrino energy as described in the [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial). We then run the NuRadioMC simulation on all input events with the detector simulation and layout described above.
 
-# Analyzing the output
-The NuRadioMC output is available in one hdf5 file per simulated neutrino energy. (If the data set was split up in small files to run it simultaneously on a cluster, the hdf5 needs to be merged first as describe [here](https://github.com/nu-radio/NuRadioMC/wiki/Running-on-a-cluster). 
+# 4th Analyzing the output
+The NuRadioMC output is available in one hdf5 file per simulated neutrino energy. (If the data set was split up in small files to run it simultaneously on a cluster, the hdf5 needs to be merged first as describe [here](https://github.com/nu-radio/NuRadioMC/wiki/Running-on-a-cluster)). 
 
 Part of the output file is the maximum amplitude of each channel of each event stored in a two dimensional array. This allows a quick calculation of the coincidence requirements. We first check if the central station fulfilled the trigger condition which we assume to be a signal above 3xVrms in any channel. Then, for each simulated distance, we select the channels corresponding to this distance and check if any channel fulfills the trigger condition. The coincidence rate is then given by the ratio of events where both the central station and any of its nearest neighbors triggered, divided by the number of triggers of the central station alone. 
 
