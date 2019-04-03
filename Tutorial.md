@@ -3,10 +3,11 @@
 This tutorial guides you through the installation process, the setup of the environment and a full example to simulate an effective volume. 
 
 ## Installation
-To use NuRadioMC you actually need three packages
+To use NuRadioMC you actually need four packages
 * NuRadioMC itself
 * [NuRadioReco](https://github.com/nu-radio/NuRadioReco/wiki) which is used for the detector simulation
 * [radiotools](https://github.com/cg-laser/radiotools) a tool package for cosmic-ray and neutrino radio detectors
+* [h5py](https://www.h5py.org) to read hdf5 files.
 
 All three packages are based on Python, so there is no real installation necessary (except to get speedups in the ray tracing by switching to a C implementation which need to be compiles separately. See [here](https://github.com/nu-radio/NuRadioMC/wiki/GSL-Speed-Boosts) for install instructions. But this is no prerequisite but highly recommended because it speeds up the simulation by a factor of 20x.)
 
