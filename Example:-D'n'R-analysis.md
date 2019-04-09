@@ -1,4 +1,4 @@
-In this example we calculate the efficiency of an antenna to observe the direct as well as the reflected Askaryan signal. For most geometries we get a total internal reflection of the Askaryan signal at the ice surface, i.e., the ice-air interface acts as a mirror. Hence, an antenna installed within the ice has the chance to see two pulses: one pulse that propagated straight to the antenna and a second pulse that was reflected off the surface. This D'n'R (direct and reflected) technique is very powerful and an Askaryan neutrino detector benefits strongly from detecting both pulses: First, it provides a unique signature to identify a neutrino interaction in the ice as origin of the detected radio signal, and second, the time difference between the two pulses allows the reconstruction of the distance to the neutrino interaction vertex which is crucial to determine the neutrino energy. 
+In this example, we calculate the efficiency of an antenna to observe the direct as well as the reflected Askaryan signal. For most geometries we get a total internal reflection of the Askaryan signal at the ice surface, i.e., the ice-air interface acts as a mirror. Hence, an antenna installed within the ice has the chance to see two pulses: one pulse that propagated straight to the antenna and a second pulse that was reflected off the surface. This D'n'R (direct and reflected) technique is very powerful and an Askaryan neutrino detector benefits strongly from detecting both pulses: First, it provides a unique signature to identify a neutrino interaction in the ice as origin of the detected radio signal, and second, the time difference between the two pulses allows the reconstruction of the distance to the neutrino interaction vertex which is crucial to determine the neutrino energy. 
 
 There are several effects that influence the efficiency of detecting both pulses that are all taken into account in the NuRadioMC simulation: 
 * The reflection coefficient depends on the incident angle of the radio pulse at the ice surface and can range from 1 (total internal reflection) to 0 (no reflection) at the Brester angle. 
@@ -6,12 +6,12 @@ There are several effects that influence the efficiency of detecting both pulses
 * Due to the changing index of refraction in the upper ice layers -- the firn --  the signal propagates on curved paths. We find all possible paths to each antenna via raytracing. We not that not only a 'direct' and 'reflected' path will provide a useful signature but any two distinct paths through the ice to the antenna. In case only one solution exists, the efficiency to detect two pulses is of course zero. 
 * The different ray paths correspond to different launch angles of the signal. This results in a strong modulation of the amplitude of the Askaryan signal as it corresponds to different viewing angles.
 * The antenna has a different sensitivity to different incoming signal directions. 
-* The two ray paths have different propagation distances and potentially propagate through ice with different attenuation lengths. 
+* The two ray paths have different propagation distances and potentially propagate through the ice with different attenuation lengths. 
 
-In the following we describe how to simulate the D'n'R detection efficiency with NuRadioMC and explain the relevant parts of the code. The full code of this example can be found in [NuRadioMC/studies/deltaT](https://github.com/nu-radio/NuRadioMC/tree/master/NuRadioMC/studies/deltaT).
+In the following, we describe how to simulate the D'n'R detection efficiency with NuRadioMC and explain the relevant parts of the code. The full code of this example can be found in [NuRadioMC/studies/deltaT](https://github.com/nu-radio/NuRadioMC/tree/master/NuRadioMC/examples/02_DnR).
 
-## Setup of detector 
-The D'n'R efficiency depends on the depth of an antenna, hence, we want to define a detector with several antennas of the same kind at different depths. As antenna type we choose a bicone antenna as used by the ARA experiment as such an antenna is sensitive to the dominant vertical polarization, fits into narrow boreholes, and has very little signal dispersion which helps to measure the time difference between the two pules. 
+## Setup of the detector 
+The D'n'R efficiency depends on the depth of an antenna, hence, we want to define a detector with several antennas of the same kind at different depths. As antenna type, we choose a bicone antenna as used by the ARA experiment as such an antenna is sensitive to the dominant vertical polarization, fits into narrow boreholes, and has very little signal dispersion which helps to measure the time difference between the two pules. 
 
 The following JSON defines a corresponding detector with a vertically oriented bicone antenna every 10m (see [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/studies/deltaT/detector/string_to_100m.json) the full file):
 
@@ -66,12 +66,12 @@ The following JSON defines a corresponding detector with a vertically oriented b
 ```
 We also specified that the station is located at the South Pole so that an appropriate ice model is used. 
 
-## generate list of input files
+## generate a list of input files
 It does make sense to study the D'n'R efficiency as a function of neutrino energy. Hence, we can use the same script to generate the input event list as in the [effective volume simulation tutorial. ](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial).
 
 ## setup detector simulation
 
-So far we discussed how to simulate the detector response and how to simulate the trigger (see [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial)). In the detector simulation, all signals that reach the antenna from the different ray path solutions, are combined into a single voltage trace on which the trigger condition is determined. However, for the D'n'R study, we not only need to determine if the detector could observer/trigger a certain event, but also if both pulses are visible. Hence, we wrote a dedicated _NuRadioReco_ module called _calculateAmplitudePerRaySolution_ which simulates the antenna response to each pulse separately and calculates and saves the resulting maximum amplitude. Hence, we can calculate afterwards if a triggered events has two visible pulses. 
+So far we discussed how to simulate the detector response and how to simulate the trigger (see [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial)). In the detector simulation, all signals that reach the antenna from the different ray path solutions, are combined into a single voltage trace on which the trigger condition is determined. However, for the D'n'R study, we not only need to determine if the detector could observer/trigger a certain event but also if both pulses are visible. Hence, we wrote a dedicated _NuRadioReco_ module called _calculateAmplitudePerRaySolution_ which simulates the antenna response to each pulse separately and calculates and saves the resulting maximum amplitude. Hence, we can calculate afterward if a triggered event has two visible pulses. 
 
 The relevant parts of the detector simulation are (the full file is available [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/studies/deltaT/E01detector_simulation.py)):
 
@@ -109,7 +109,7 @@ As trigger condition we choose a simple threshold trigger of 2 Vrms that runs on
 Now the NuRadioMC simulation needs to be run following the instructions from [here](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial#running-the-simulation) and [here](https://github.com/nu-radio/NuRadioMC/wiki/Running-on-a-cluster).
 
 ## Analysis of NuRadioMC simulation
-We assume that all events that produce at least a 3 sigma (3 x Vrms) signal can be detected. For the seconds pulse the requirement can be reduced to a somewhat smaller signal of 2 sigma. Furthermore, we require that the time difference between the two pulses is smaller than 430 ns which corresponds to a typical recored length. Hence, we calculate the two conditions for each event. 
+We assume that all events that produce at least a 3 sigma (3 x Vrms) signal can be detected. For the second pulse the requirement can be reduced to a somewhat smaller signal of 2 sigma. Furthermore, we require that the time difference between the two pulses is smaller than 430 ns which corresponds to a typical record length. Hence, we calculate the two conditions for each event. 
 C_3 = A_1 >= 3 Vrms or A_2 >= 3 Vrms
 and 
 C1 = ((A_1 >= 3 * Vrms) or (A_1 >= 3 * Vrms)) and ((A_1 >= 2 * Vrms) and (A_1 >= 2 * Vrms)) and (dT < 430 ns)
