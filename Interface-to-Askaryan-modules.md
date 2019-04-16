@@ -1,6 +1,6 @@
 # Interface to Askaryan modules
 
-NuRadioMC provides a uniform interface in form of simple function to all implemented Askaryan modules. This allows to use the Askaryan modules outside of a NuRadioMC simulation and can be seen as a well tested resource/reference implementation for the radio community. 
+NuRadioMC provides a uniform interface in form of simple function to all implemented Askaryan modules. This allows to use the Askaryan modules outside of a NuRadioMC simulation which serves as a well tested resource/reference implementation for the radio community. 
 
 The wrapper is located at _NuRadioMC/SignalGen/askaryan.py_ with the following signature
 
