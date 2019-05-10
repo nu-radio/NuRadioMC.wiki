@@ -74,7 +74,7 @@ WARNING:sim:1000 events processed in 28 seconds = 28.44ms/event
 ```
 and all triggered events are saved in the `1e19_n1e3_output.hdf5` hdf5 output file. In this example only three events triggered. The output file only contains meta information such as the incoming signal direction, the ray tracing solutions, the polarization etc. If you also want to save the pulse forms just add another command line argument.
 ```sh
-python T02RunSimulation.py 1e19_n1e3.hdf5 surface_station_1GHz.json config.yaml 1e19_n1e3_output.hdf5 1e19_n1e3_output.ari
+python T02RunSimulation.py 1e19_n1e3.hdf5 surface_station_1GHz.json config.yaml 1e19_n1e3_output.hdf5 1e19_n1e3_output.nur
 ```
 The waveforms are saved in a custom binary format that serializes the complete NuRadioReco event structure into a file. This has the advantage that you can read it into NuRadioReco again to e.g. perform a reconstruction on the simulated data. 
 
