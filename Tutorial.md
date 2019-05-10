@@ -66,7 +66,7 @@ To run the simulation execute
 ```sh
 python T02RunSimulation.py 1e19_n1e3.hdf5 surface_station_1GHz.json config.yaml 1e19_n1e3_output.hdf5
 ```
-The simulation only takes a few seconds (with the _C_ ray tracing implementation installed). The final output should be
+The simulation only takes a few seconds (with the _C_ ray tracing implementation installed). The final output should be something like (small differences in the number of triggered events are expected because of random differences in the input data set)
 ```
 WARNING:sim:fraction of triggered events = 10/1000 = 0.010
 WARNING:sim:Veff = 14 km^3 sr
