@@ -90,7 +90,7 @@ The detector is defined in a JSON file and allows you to specify every detail of
 TODO: add detailed description of detector file
 
 #### more details: The config file
-An overview of all parameters can be found in the default config file [config_default](https://github.com/nu-radio/NuRadioMC/blob/master/simulation/config_default.yaml). Everything defined in the local configuration file `config.yaml` will override the default parameters. The config file uses the YAML format, an easy to use and human readable format. It is similar to JSON but easier to type down. 
+An overview of all parameters can be found in the default config file [config_default](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/simulation/config_default.yaml). Everything defined in the local configuration file `config.yaml` will override the default parameters. The config file uses the YAML format, an easy to use and human readable format. It is similar to JSON but easier to type down. 
 In this example we just adjust the effective bandwidth to 420 MHz. 
 
 ### Visualization of results
