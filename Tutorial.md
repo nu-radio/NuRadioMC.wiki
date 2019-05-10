@@ -68,9 +68,9 @@ python T02RunSimulation.py 1e19_n1e3.hdf5 surface_station_1GHz.json config.yaml 
 ```
 The simulation only takes a few seconds (with the _C_ ray tracing implementation installed). The final output should be something like (small differences in the number of triggered events are expected because of random differences in the input data set)
 ```
-WARNING:sim:fraction of triggered events = 10/1000 = 0.010
-WARNING:sim:Veff = 14 km^3 sr
-WARNING:sim:1000 events processed in 28 seconds = 28.44ms/event
+WARNING:sim:fraction of triggered events = 18/1000 = 0.018
+WARNING:sim:Veff = 22 km^3 sr
+WARNING:sim:1000 events processed in 35 seconds = 35.26ms/event
 ```
 and all triggered events are saved in the `1e19_n1e3_output.hdf5` hdf5 output file. In this example only three events triggered. The output file only contains meta information such as the incoming signal direction, the ray tracing solutions, the polarization etc. If you also want to save the pulse forms just add another command line argument.
 ```sh
