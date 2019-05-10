@@ -6,7 +6,7 @@ If you are new to NuRadioMC check out our [tutorial](https://github.com/nu-radio
 
 NuRadioMC requires python 2.7 (we are working on compatibility with python 3.0) and the usual scientific python libraries (numpy etc.).
 
-NuRadioMC is built to work with [https://github.com/nu-radio/NuRadioReco](NuRadioReco) and it uses its tools for the detector simulation and the data structure. Please refer to the details on the respective page. 
+NuRadioMC is built to work with [NuRadioReco](https://github.com/nu-radio/NuRadioReco) and it uses its tools for the detector simulation and the data structure. Please refer to the details on the respective page. 
 
 ### Additional python dependencies
 * yaml: "YAML may be the most human-friendly format for structured data invented so far." It is used to parse configuration files. It can be installed via `pip install pyyaml`
