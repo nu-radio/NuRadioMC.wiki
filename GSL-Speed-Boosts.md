@@ -7,13 +7,13 @@ This speed boost arises because the C++ implementation relies on calls of the pu
 
 ## How to Use
 
-This C++ implementation is located in [SignalProp/CPPAnalyticRaytracing](https://github.com/nu-radio/NuRadioMC/tree/master/SignalProp/CPPAnalyticRayTracing). The wrapper is `wrapper.pyx`.
+This C++ implementation is located in [SignalProp/CPPAnalyticRaytracing](https://github.com/nu-radio/NuRadioMC/tree/master/NuRadioMC/SignalProp/CPPAnalyticRayTracing). The wrapper is `wrapper.pyx`.
 
 To utilize the C++ implementation, you will need to have a working installation of GSL, and have the environment variable `GSLDIR` active and pointing to your installation of the GSL libraries. You will also need to have `GSLDIR` in your `LD_LIBRARY_PATH`.
 
 You only need to compile the C++ implementation once. The command to use is: `python setup.py build_ext --inplace`.
 
-If you want to use the C++ implementation as a standalone program, it also comes with a Makefile. Further instructions are located in the directory's [README](https://github.com/nu-radio/NuRadioMC/blob/master/SignalProp/CPPAnalyticRayTracing/README.md).
+If you want to use the C++ implementation as a standalone program, it also comes with a Makefile. Further instructions are located in the directory's [README](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/SignalProp/CPPAnalyticRayTracing/README.md).
 
 ## "But I don't wanna mess with GSL..."
 
