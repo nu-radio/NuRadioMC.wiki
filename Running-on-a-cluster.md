@@ -7,11 +7,11 @@ The event generator module has the feature to split up the data set into several
 from NuRadioMC.utilities import units
 from NuRadioMC.EvtGen.generator import generate_eventlist_cylinder
 
-# generate one event list at 1e18 eV with 1M neutrinos with 100k events per file
+# generate one event list at 1e18 eV with 1M neutrinos with 10k events per file
 generate_eventlist_cylinder('/pub/arianna/NuRadioMC/input/1e18/1e18_n1e6.hdf5',
                             n_events=1e6, n_events_per_file=1e4,
-                            Emin=1e18 * units.eV, Emax=1e18 * units.eV, rmin=0,
-                            rmax=5 * units.km, zmin=0, zmax=-2.7 * units.km)
+                            Emin=1e18 * units.eV, Emax=1e18 * units.eV, fiducial_rmin=0,
+                            fiducial_rmax=5 * units.km, fiducial_zmin=-2.7 * units.km, fiducial_zmax=0)
 ```
 This script will create 100 hdf5 input files with filename `1e18_n1e6.hdf5.part0001` till `1e18_n1e6.hdf5.part0100`.
 
