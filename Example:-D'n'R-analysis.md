@@ -8,12 +8,12 @@ There are several effects that influence the efficiency of detecting both pulses
 * The antenna has a different sensitivity to different incoming signal directions. 
 * The two ray paths have different propagation distances and potentially propagate through the ice with different attenuation lengths. 
 
-In the following, we describe how to simulate the D'n'R detection efficiency with NuRadioMC and explain the relevant parts of the code. The full code of this example can be found in [NuRadioMC/studies/deltaT](https://github.com/nu-radio/NuRadioMC/tree/master/NuRadioMC/examples/02_DnR).
+In the following, we describe how to simulate the D'n'R detection efficiency with NuRadioMC and explain the relevant parts of the code. The full code of this example can be found in [NuRadioMC/examples/02_DnR](https://github.com/nu-radio/NuRadioMC/tree/master/NuRadioMC/examples/02_DnR).
 
 ## Setup of the detector 
 The D'n'R efficiency depends on the depth of an antenna, hence, we want to define a detector with several antennas of the same kind at different depths. As antenna type, we choose a bicone antenna as used by the ARA experiment as such an antenna is sensitive to the dominant vertical polarization, fits into narrow boreholes, and has very little signal dispersion which helps to measure the time difference between the two pules. 
 
-The following JSON defines a corresponding detector with a vertically oriented bicone antenna every 10m (see [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/studies/deltaT/detector/string_to_100m.json) the full file):
+The following JSON defines a corresponding detector with a vertically oriented bicone antenna every 10m (see [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/examples/02_DnR/detector/string_to_100m.json) the full file):
 
 ```JSON
 {
@@ -73,7 +73,7 @@ It does make sense to study the D'n'R efficiency as a function of neutrino energ
 
 So far we discussed how to simulate the detector response and how to simulate the trigger (see [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial)). In the detector simulation, all signals that reach the antenna from the different ray path solutions, are combined into a single voltage trace on which the trigger condition is determined. However, for the D'n'R study, we not only need to determine if the detector could observer/trigger a certain event but also if both pulses are visible. Hence, we wrote a dedicated _NuRadioReco_ module called _calculateAmplitudePerRaySolution_ which simulates the antenna response to each pulse separately and calculates and saves the resulting maximum amplitude. Hence, we can calculate afterward if a triggered event has two visible pulses. 
 
-The relevant parts of the detector simulation are (the full file is available [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/studies/deltaT/E01detector_simulation.py)):
+The relevant parts of the detector simulation are (the full file is available [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/examples/02_DnR/E01detector_simulation.py)):
 
 ```python
 class mySimulation(simulation.simulation):
