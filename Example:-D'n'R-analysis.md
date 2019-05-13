@@ -163,7 +163,7 @@ fig.tight_layout()
 fig.savefig("{}.png".format(os.path.basename(args.inputfilename)))
 plt.show()
 ```
-The full file can be found [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/studies/deltaT/A01analyse_simulation.py). 
+The full file can be found [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/examples/02_DnR/A01analyse_simulation.py). 
 
 If this analysis is performed with 10 million input events per energy bin, the following results are obtained:
 
