@@ -59,6 +59,9 @@ The following JSON defines a corresponding detector with a vertically oriented b
     "stations": {
 	"1": {
 	   ...
+	    "pos_altitude": 0,
+	    "pos_easting": 0,
+	    "pos_northing": 0,
 	    "pos_site": "southpole"
 	}
     }
