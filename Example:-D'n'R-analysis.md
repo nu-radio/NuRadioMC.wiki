@@ -80,13 +80,15 @@ class mySimulation(simulation.simulation):
     def _detector_simulation(self):
         calculateAmplitudePerRaySolution.run(self._evt, self._station, self._det)
         # save amplitudes per ray tracing solution to hdf5 data output
-        if('max_amp_ray_solution' not in self._mout):
-            self._mout['max_amp_ray_solution'] = np.zeros((self._n_events, self._n_antennas, 2)) * np.nan
-        for sim_channel in self._station.get_sim_station().iter_channels():
-            for iCh2, sim_channel2 in enumerate(sim_channel):
-                channel_id = sim_channel2.get_id()
-                self._mout['max_amp_ray_solution'][self._iE, channel_id, iCh2] = sim_channel2.get_parameter(
-                    chp.maximum_amplitude_envelope) 
+        sg = self._mout_groups[self._station_id]
+        n_antennas = self._det.get_number_of_channels(self._station_id)
+        if('max_amp_ray_solution' not in sg):
+            sg['max_amp_ray_solution'] = np.zeros((self._n_events, n_antennas, 2)) * np.nan
+        ch_counter = np.zeros(n_antennas, dtype=np.int)
+        for efield in self._station.get_sim_station().get_electric_fields():
+            for channel_id, maximum in iteritems(efield[efp.max_amp_antenna]):
+                sg['max_amp_ray_solution'][self._iE, channel_id, ch_counter[channel_id]] = maximum
+                ch_counter[channel_id] += 1  
                 
         # start detector simulation
         efieldToVoltageConverterPerChannel.run(self._evt, self._station, self._det)  # convolve efield with antenna pattern
@@ -124,7 +126,7 @@ weights = np.array(fin['weights'])
 n_events = fin.attrs['n_events']
 Vrms = fin.attrs['Vrms']
 
-depths = np.array(fin.attrs['antenna_positions'])[:, 2]
+depths = np.array(fin['station_101'].attrs['antenna_positions'])[:, 2]
 print("simulated depths ", depths)
 
 eff1 = np.zeros_like(depths)
@@ -132,10 +134,10 @@ eff2 = np.zeros_like(depths)
 eff3 = np.zeros_like(depths)
 
 for iD, depth in enumerate(depths):
-    As = np.array(fin['max_amp_ray_solution'][:,iD])
+    As = np.array(fin['station_101']['max_amp_ray_solution'][:,iD])
     mask = np.isnan(As[:, 0]) | np.isnan(As[:, 1])
     As = As[~mask]
-    Ts = np.array(fin['travel_times'][:, iD])[~mask]
+    Ts = np.array(fin['station_101']['travel_times'][:, iD])[~mask]
     dTs = np.abs(Ts[:, 1] - Ts[:, 0])
     C3 = (As[:, 0] >= 3 * Vrms) | (As[:, 1] >= 3 * Vrms)
     
@@ -148,7 +150,7 @@ for iD, depth in enumerate(depths):
     eff3[iD] = np.sum(weights[~mask][C4])/ np.sum(weights[~mask][C3])
     
      
-fig, (ax) = plt.subplots(1, 1)
+fig, (ax) = plt.subplots(1, 1, figsize=(6, 5))
 sort_mask = np.argsort(depths)
 ax.plot(depths[sort_mask], eff1[sort_mask], 'o-', label='one pulse > 3 sigma, one pulse > 2 sigma')
 ax.plot(depths[sort_mask], eff2[sort_mask], "d--", label="both pulses > 3 sigma")
@@ -158,9 +160,9 @@ ax.set_ylim(0, 1)
 ax.set_xlabel("depth [m]")
 ax.set_ylabel("efficiency")
 ax.set_title("neutrino energy {:.2g}eV".format(np.array(fin['energies']).mean()))
-ax.legend()
+ax.legend(fontsize='x-small', numpoints=1)
 fig.tight_layout()
-fig.savefig("{}.png".format(os.path.basename(args.inputfilename)))
+# fig.savefig("{}.png".format(os.path.basename(args.inputfilename)))
 plt.show()
 ```
 The full file can be found [here](https://github.com/nu-radio/NuRadioMC/blob/master/NuRadioMC/examples/02_DnR/A01analyse_simulation.py). 
