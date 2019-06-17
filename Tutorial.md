@@ -3,6 +3,13 @@
 This tutorial guides you through the installation process, the setup of the environment and a full example to simulate an effective volume. 
 
 ## Installation
+The release version of NuRadioMC including all its dependencies can easily installed via pip
+```python
+pip install NuRadioMC
+```
+where you might want to append a `--user` to install it in your home directory. If you installed NuRadioMC with `pip` you can skip the _manual installation_ section. 
+
+### Manually installation
 To use NuRadioMC you actually need four packages
 * NuRadioMC itself
 * [NuRadioReco](https://github.com/nu-radio/NuRadioReco/wiki) which is used for the detector simulation
@@ -23,7 +30,9 @@ and make sure that you have all dependencies installed (see [here](https://githu
 pip install tinydb tinydb-serialization pyyaml
 ```
 
-### Setting up the environment
+#### Setting up the environment
+Only relevant for manual installation.
+
 So that `NuRadioMC` can find the other packages, we need to add them to the environment variable `$PYTHONPATH`. On a sh/bash shell (I you are using something different you already know how to do it anyway) do:
 ```sh
 export PYTHONPATH=$HOME/software/NuRadioMC:$PYTHONPATH
