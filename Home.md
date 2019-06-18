@@ -15,9 +15,11 @@ source my_project/bin/activate
 ```
 
 ```python
-pip install NuRadioMC
+pip install --user NuRadioMC
 ```
-where you might want to append a `--user` to install it in your home directory. If you installed NuRadioMC with `pip` you can skip the _manual installation_ section. 
+where you might want to append a `--user` to install it in your home directory. Otherwise, it will install it system-wide and put it where your python packages reside.
+
+If you installed NuRadioMC with `pip` you can skip the _manual installation_ section. 
  
 
 ## manual installation
