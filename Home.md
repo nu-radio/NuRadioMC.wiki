@@ -5,11 +5,19 @@ If you are new to NuRadioMC check out our [tutorial](https://github.com/nu-radio
 # Installation and dependencies
 
 ## quickstart
-The release version of NuRadioMC including all its dependencies can easily installed via pip
+The release version of NuRadioMC including all its dependencies can easily installed via pip.
+
+If you are unsure whether something might interfere with your custom installation, please consider using a virtual environment.
+
+```Virtualenv --system-site-packages my_project
+source my_project/bin/activate
+```
+
 ```python
 pip install NuRadioMC
 ```
 where you might want to append a `--user` to install it in your home directory. If you installed NuRadioMC with `pip` you can skip the _manual installation_ section. 
+ 
 
 ## manual installation
 
