@@ -9,7 +9,7 @@ The release version of NuRadioMC including all its dependencies can easily insta
 
 If you are unsure whether something might interfere with your custom installation, please consider using a virtual environment.
 
-``` python
+``` bash
 Virtualenv --system-site-packages my_project
 source my_project/bin/activate
 ```
