@@ -4,8 +4,8 @@ This tutorial guides you through the installation process, the setup of the envi
 
 ## Installation
 The release version of NuRadioMC including all its dependencies can easily installed via pip
-```python
-pip install NuRadioMC
+```sh
+pip install NuRadioMC --user
 ```
 where you might want to append a `--user` to install it in your home directory. If you installed NuRadioMC with `pip` you can skip the _manual installation_ section. 
 
