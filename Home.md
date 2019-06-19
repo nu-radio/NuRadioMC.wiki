@@ -14,7 +14,7 @@ Virtualenv --system-site-packages my_project
 source my_project/bin/activate
 ```
 
-```python
+```sh
 pip install --user NuRadioMC
 ```
 where you might want to append a `--user` to install it in your home directory. Otherwise, it will install it system-wide and put it where your python packages reside.
