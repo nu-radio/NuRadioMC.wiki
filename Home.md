@@ -24,7 +24,7 @@ If you installed NuRadioMC with `pip` you can skip the _manual installation_ sec
 
 ## manual installation
 
-NuRadioMC requires python 2.7 (we are working on compatibility with python 3.0) and the usual scientific python libraries (numpy, scipy, matplotlib, etc.).
+NuRadioMC requires python 3.6 
 
 NuRadioMC is built to work with [NuRadioReco](https://github.com/nu-radio/NuRadioReco) and it uses its tools for the detector simulation and the data structure. Please refer to the details on the respective page. 
 
