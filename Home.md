@@ -2,6 +2,8 @@ Welcome to the NuRadioMC wiki!
 
 If you are new to NuRadioMC check out our [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial) as well as [Example2](https://github.com/nu-radio/NuRadioMC/wiki/Example:-D'n'R-analysis) and [Example3](https://github.com/nu-radio/NuRadioMC/wiki/Example:-Multi-station-coincidences) for ways to use NuRadioMC.
 
+You can also check out the two webinars on [NuRadioMC](https://www-zeuthen.desy.de/~anelles/NuRadioMC.mp4) and [NuRadioReco](https://www-zeuthen.desy.de/~anelles/NuRadioReco.mp4) for a live demonstration and hands-on tutorial. 
+
 # Installation and dependencies
 
 ## quickstart
