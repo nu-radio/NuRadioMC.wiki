@@ -14,8 +14,8 @@ for effective volume calculations. However, the fine details of the shower emiss
 fluctuations, or LPM effect cannot be fully reproduced with these frequency domain parameterisations. These parameterisations are:
 
 * _ZHS1992_. The first parameterisation of its kind, from the seminal [ZHS paper](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.45.362) . Included mainly for historical reasons.
-* _Alvarez2000_. A more accurate version of the ZHS1992 parameterisation. One of the most used by the radio neutrino 
-community [(link)](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.62.063001).
+* [_Alvarez2000_](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.62.063001). A more accurate version of the ZHS1992 parameterisation. One of the most used by the radio neutrino 
+community.
 * [_Alvarez2009_](http://www.sciencedirect.com/science/article/pii/S0927650509001029). The most complete of the parameterisations available in NuRadioMC. It possesses two different parameterisations: one for hadronic and another one for electromagnetic cascades. It also has a stochastic method (not incredibly accurate for individual pulses, but it reproduces effective volumes quite well) for emulating the LPM effect in electromagnetic cascades at high energies.
 
 We vividly recommend the use of the Alvarez2009 parameterisation, which is the one that comes by default, for most of the applications. If a higher accuracy is needed, the user should resort to the ARZ models.
