@@ -6,12 +6,12 @@ NuRadioMC uses an analytical ray tracing model to calculate the trajectory of th
 
 The model works only with media that have planar geometry and a refractive index that is a function of the vertical coordinate:
 
-1) n(z) = n<sub>ice</sub> - &Delta;ne<sup>z/z<sub>0</sub></sup>,
+n(z) = n<sub>ice</sub> - &Delta;ne<sup>z/z<sub>0</sub></sup>, [Eq. (1)]
 
 where z is the depth and n<sub>ice</sub>, &Delta;n, z<sub>0</sub> are the parameters of the model. The ray trajectories in a planar medium
 with an exponential refractive index can be calculated analytically using the optical variational principle - the time it takes for the ray to go from emitter to observer must be a stationary point. Not necessarily a minimum, as it is commonly said. Take, for instance, a ray reflected on a spherical mirror.
 
-According to the variational principle, the ray path in a medium given by Eq. 1) can be written as:
+According to the variational principle, the ray path in a medium given by Eq. (1) can be written as:
 
 y(z) = &#xb1; z<sub>0</sub> (n<sup>2</sup><sub>ice</sub> C<sub>0</sub><sup>2</sup> - 1)<sup>1/2</sup> _ln_(&gamma;/[2 (d(&gamma;<sup>2</sup> - b&gamma; + d)<sup>1/2</sup> - b&gamma; + 2d]) + C<sub>1</sub>,
 
