@@ -57,7 +57,7 @@ To calculate the electric field with the ARZ module, it suffices to use the exam
 ```python
 model = 'ARZ2020' # or 'ARZ2019'
 ```
-The ARZ2019 model is a hadronic extension of the ARZ model. The ARZ2020 model is an update of ARZ2019 with slightly better fits [(paper)](https://dx.doi.org/10.1103/PhysRevD.101.083005).
+The ARZ2019 model is a hadronic extension of the ARZ model. The ARZ2020 model is an update of ARZ2019 with slightly better fits [(ARZ2020 paper)](https://dx.doi.org/10.1103/PhysRevD.101.083005).
 
 The trace returned by `get_time_trace` in this case is also a one-dimensional array containing the projection of the field perpendicular to the line of sight. Due to the extension of the shower in this model, there is a small electric field component  that parallel to the line of sight. However, this field is ignored by the function, as it is rather small. If this radial field is big, that's an indication that the observer is too close to the shower and the ARZ method is not valid anyway.
 
