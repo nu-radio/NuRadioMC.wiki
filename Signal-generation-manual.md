@@ -81,7 +81,7 @@ cARZ = ARZ.ARZ()
 trace = cARZ.get_time_trace(shower_energy, theta, N, dt, shower_type, n_index, R, shift_for_xmax=False)
 ```
 
-In this case, the trace object is a 2D array where the first dimension controls the electric field coordinates and the second gives the time dependence. The electric field is given in a spherical frame (E<sub>r</sub>,E<sub>&theta;</sub>,E<sub>&phi;</sub>), where the theta unit vector is perpendicular to the line of sight between the observer and _the shower maximum_. Important: each time the function `get_time_trace` is called, a new, different shower is taken from the shower library. If we want to use the same shower, the keyword argument `same_shower = True` can be used.
+In this case, the trace object is a 2D array where the first dimension controls the electric field coordinates and the second gives the time dependence. The electric field is given in a spherical frame (E<sub>r</sub>,E<sub>&theta;</sub>,E<sub>&phi;</sub>), where the theta unit vector is perpendicular to the line of sight between the observer and _the shower maximum_ and lies on the plane defined by the shower axis and the observer. The radial unit vector lies on the line of sight between observer and shower maximum. The phi unit vector is the cross product of the radial vector times the theta vector. Important: each time the function `get_time_trace` is called, a new, different shower is taken from the shower library. If we want to use the same shower, the keyword argument `same_shower = True` can be used.
 
 Brief explanation of some of the most obscure parameters of the function:
 ```python
