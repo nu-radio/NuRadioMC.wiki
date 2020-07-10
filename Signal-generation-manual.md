@@ -116,9 +116,7 @@ recommend to always divide all variables by the units the user wants to display 
 
 Knowing the way timing works in NuRadioMC is crucial for reconstruction applications. As of now, the calculation of times is an interplay between the event generator, the signal generator, and the signal propagator modules.
 1. The event generator creates a vertex time, assuming that the first neutrino interaction happens at `t = 0`, and the time for subsequent interactions are given by the time of flight.
-2. The signal generator creates a trace. The timing of this trace is different depending on the model used to create it.
-    For every model, the **middle of the trace** corresponds to the time when the **signal from the vertex arrives** at the observer. 
-    If the parameterisations are used, the timing will not be accurate to nanosecond or subnanosecond level, since these models do not contain phase information. **Parameterisations must NOT be used when accurate timing is needed.**
+2. The signal generator creates a trace. The timing of the trace created by the signal generator is different depending on the model used to create it, but this is corrected in simulation.py afterwards, so that the timing during the simulation is consistent across models. For every model, the **middle of the trace** corresponds to the time when the **signal from the vertex arrives** at the observer. If the parameterisations are used, the timing will not be accurate to nanosecond or subnanosecond level, since these models do not contain phase information. **Parameterisations must NOT be used when accurate timing is needed.**
 3. The signal propagation module computes the time it takes for the wave to get from vertex position to observer.
 
 The simulation module takes the vertex interaction time (point 1), adds the propagation time (point 3) and substracts half of the trace window to obtain the observer time for the first point of the trace. This time is then used as the channel trace starting time.
