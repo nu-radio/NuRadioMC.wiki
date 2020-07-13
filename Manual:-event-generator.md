@@ -28,7 +28,7 @@ These few lines generate a mixture of all-flavour events (1:1:1) in a fiducial c
 
 ## Input parameters
 
-We explain here all the different input values for the \emph{generate\_eventlist\_cylinder} function.
+We explain here all the different input values for the `enerate_eventlist_cylinder` function.
 
 ```python
 def generate_eventlist_cylinder(filename, n_events, Emin, Emax,
