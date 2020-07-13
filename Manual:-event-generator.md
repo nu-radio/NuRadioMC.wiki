@@ -301,16 +301,16 @@ The HDF5 data sets outlined here are what constitute a NuRadioMC input file prod
 | Hadron blundle |  | 84 |
 | Nuclear interaction products | | 85 |
 | Hadronic Decay bundle | | 86 |
-| Muon pair | &mu;<sup>+</sup>&mu;<sup>-</sup> & 87 |
+| Muon pair | &mu;<sup>+</sup>&mu;<sup>-</sup> | 87 |
 | Continuous loss | | 88 |
 | Weak interaction | | 89 |
 | Compton | | 90 |
 | Pion (neutral) | &pi;<sup>0</sup> | 111 |
 | Pion (positive) | &pi;<sup>+</sup> | 211 |
 | Pion (negative) | &pi;<sup>-</sup> | -211 |
-| Kaon (neutral) | K<sup>0</sup> | & 311 |
-| Kaon (positive) | K<sup>+</sup> 321 |
-| Kaon (negative) | K<sup>-</sup> -321 |
+| Kaon (neutral) | K<sup>0</sup> | 311 |
+| Kaon (positive) | K<sup>+</sup> | 321 |
+| Kaon (negative) | K<sup>-</sup> | -321 |
 | Proton | p, p<sup>+</sup> | 2212 |
 | Antiproton | p&#x305;, p<sup>+</sup> | -2212 |
 
