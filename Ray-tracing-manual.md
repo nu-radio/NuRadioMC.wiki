@@ -53,7 +53,7 @@ propagation:
     attenuation_model: GL1
 ```
 
-The following snippet shows how the ice properties can be retrieved 
+The following snippet shows how the ice properties can be retrieved from NuRadioMC for an independent analysis.
 ```python
 from NuRadioMC.utilities import medium, attenuation
 from NuRadioReco.utilities import units
