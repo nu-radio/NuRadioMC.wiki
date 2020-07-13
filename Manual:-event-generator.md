@@ -6,7 +6,7 @@ The first thing to do when using NuRadioMC for simulating a realistic experiment
 
 ## Events in a cylindrical volume
 
-Generating input events for calculating effective volumes can be done just by importing the function `generate_eventlist_cylinder and calling it with the minimum number of arguments requested:
+Generating input events for calculating effective volumes can be done just by importing the function `generate_eventlist_cylinder` and calling it with the minimum number of arguments requested:
 
 ```python
 from NuRadioMC.EvtGen.generator import generate_eventlist_cylinder
