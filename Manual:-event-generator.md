@@ -312,7 +312,7 @@ The HDF5 data sets outlined here are what constitute a NuRadioMC input file prod
 | Kaon (positive) | K<sup>+</sup> | 321 |
 | Kaon (negative) | K<sup>-</sup> | -321 |
 | Proton | p, p<sup>+</sup> | 2212 |
-| Antiproton | p&#x305;, p<sup>+</sup> | -2212 |
+| Antiproton | p&#x305;, p<sup>-</sup> | -2212 |
 
 ## Atmospheric muons generated on a flat surface
 
