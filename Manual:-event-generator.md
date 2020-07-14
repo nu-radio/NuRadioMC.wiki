@@ -161,7 +161,7 @@ If instead of simulating a small energy bin one wishes to simulate a larger part
     """
 ```
 
-`add_tau_second_bang` should be set to True if one wants to simulate tau double bangs with the simple model native to NuRadioMC. It also controls the full radius of the cylinder if `full_rmin` is None, and it sets it to the 95% percentile of the tau range for a given energy, where the value is taken from a fit to the range.
+`add_tau_second_bang` should be set to True if one wants to simulate tau double bangs with the simple model native to NuRadioMC. It also controls the full radius of the cylinder if `full_rmax` is None, and it sets it to the 95% percentile of the tau range for a given energy, where the value is taken from a fit to the range.
 
 If `add_tau_second_bang` is `True` and `proposal` is `False`, tau decays will be simulated using a continuous slowing down approximation (CSDA) where the only relevant interaction is the photonuclear interaction. Stochastic losses are ignored. See the [NuRadioMC paper](https://dx.doi.org/10.1140/epjc/s10052-020-7612-8) for more details.
 
