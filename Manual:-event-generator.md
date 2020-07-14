@@ -376,7 +376,7 @@ secondaries_array = proposal_functions.get_secondaries_array(energy_leptons,
                                          propagate_decay_muons=True)
 ```
 
-The minimum energy when the lepton propagation stops can be controlled with `low_nu, and the minimal energy of the shower-inducing secondaries can be controlled with `min_energy_loss_nu`. `get_secondaries_array` returns a 2D list containing all the secondary particles that induce a shower. The first dimension indicates the primary lepton and the second dimension navigates through the secondaries produced by that primary. Each one of the elements is a member of the SecondaryProperties class, which has the distance from the lepton creation, its energy, the shower type, the PDG code and the name of the secondary particle as class properties.
+The minimum energy when the lepton propagation stops can be controlled with `low_nu`, and the minimal energy of the shower-inducing secondaries can be controlled with `min_energy_loss_nu`. `get_secondaries_array` returns a 2D list containing all the secondary particles that induce a shower. The first dimension indicates the primary lepton and the second dimension navigates through the secondaries produced by that primary. Each one of the elements is a member of the SecondaryProperties class, which has the distance from the lepton creation, its energy, the shower type, the PDG code and the name of the secondary particle as class properties.
 
 ```python
 class SecondaryProperties:
