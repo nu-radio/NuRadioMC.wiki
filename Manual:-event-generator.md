@@ -86,6 +86,7 @@ def generate_eventlist_cylinder(filename, n_events, Emin, Emax,
         lower z coordinate of simulated volume (if None it is set to fiducial_zmin)
     full_zmax: float (default None)
         upper z coordinate of simulated volume (if None it is set to fiducial_zmax)
+    """
 ```
 
 These four parameters, `full_rmin`, `full_rmax`, `full_zmax`, and `full_zmin` serve to increase the total interaction volume while saving and simulating only event vertices that lie within the cylinder defined by the parameters that start with `fiducial`, so that the simulation time remains small. This is extremely useful for simulating multiple interactions from a single event. When a tau or muon neutrino interacts via charged current (CC), the resulting lepton can radiate and decay. In the case of a tau lepton, the range can reach 100 km around 100 EeV, which means that our interaction volume must be increased a lot so that we account correctly for these taus that can reach our fiducial volume after being created tens of kilometres away. The total number of events is also increased proportionally to the ratio of full volume vs fiducial volume.
