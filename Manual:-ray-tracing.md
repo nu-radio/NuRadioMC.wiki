@@ -15,7 +15,7 @@ According to the variational principle, the ray path in a medium given by Eq. (1
 
 y(z) = &#xb1; z<sub>0</sub> (n<sup>2</sup><sub>ice</sub> C<sub>0</sub><sup>2</sup> - 1)<sup>1/2</sup> _ln_(&gamma;/[2 (d(&gamma;<sup>2</sup> - b&gamma; + d)<sup>1/2</sup> - b&gamma; + 2d]) + C<sub>1</sub>,
 
-where y is the horizontal coordinate, &gamma; = &Delta;ne<sup>z/z<sub>0</sub></sup>, b = 2n_<sub>ice</sub>, and d = n<sub>ice</sub><sup>2</sup> - C<sub>0</sub><sup>-2</sup>. C<sub>0</sub> is an integration constant related to the angle at launch position and C<sub>1</sub>  is another integration constant that gives the starting point.
+where y is the horizontal coordinate, &gamma; = &Delta;ne<sup>z/z<sub>0</sub></sup>, b = 2n<sub>ice</sub>, and d = n<sub>ice</sub><sup>2</sup> - C<sub>0</sub><sup>-2</sup>. C<sub>0</sub> is an integration constant related to the angle at launch position and C<sub>1</sub>  is another integration constant that gives the starting point.
 
 The ray path can be expressed in closed form, as well as the travel time and the path length. However, the calculation of the frequency-dependent attenuation length must be done numerically. To that effect, a C++ version of the code has been implemented, which is called from Python. If the user doesn't have this C++ extension compiled, the code tries to compile it itself, for which the user must have specified the GSLDIR variable, and this must be pointing to the GNU Scientific Library directory.
 ```bash
