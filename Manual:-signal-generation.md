@@ -202,7 +202,7 @@ FFT normalisation is a confusing subject to most people that that have worked wi
 
 With the FFT implementation in numpy, it is enough to multiply the result by the sampling rate to get the Fourier transform in the trace dimensions per frequency unit. It uses a standard normalisation with factor 1. In our case, we are using `numpy.rfft`, the real transform, instead of the general complex `numpy.fft}. This implementation ignores the negative frequencies, so if we want to get the whole energy of a signal integrating on the positive frequencies only, we have to multiply our transform by a factor of square root of 2.
 
-We have written a convenient FFT wrapper in NuRadioReco.utilities.fft. This wrapper has two functions, `time2freq`, to transform from time to frequency, and `freq2time`, for the inverse operation. The factors of square root of 2 and the dimensions of the function in frequency space are automatically taken into account. These functions need as arguments both the trace or spectrum, and the sampling rate.
+We have written a convenient FFT wrapper in NuRadioReco.utilities.fft. This wrapper has two functions, `time2freq`, to transform from time to frequency, and `freq2time`, for the inverse operation. The factors of square root of 2 and the dimensions of the function in frequency space are automatically taken into account. These functions need as arguments both the trace or spectrum, and the sampling rate. `time2freq` returns the spectrum in the input trace units per GHz. So, if a voltage in volts is passed as input, `time2freq` will return the spectrum in V/GHz.
 
 ```python
 from NuRadioReco.utilities import fft
