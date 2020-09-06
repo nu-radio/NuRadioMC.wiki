@@ -1,6 +1,4 @@
 ## Station properties
-'', 'launch_vectors', 'max_amp_shower_and_ray', 'maximum_amplitudes', 'maximum_amplitudes_envelope', 'multiple_triggers', 'multiple_triggers_per_event', 'polarization', 'ray_tracing_C0', 'ray_tracing_C1', 'ray_tracing_reflection', 'ray_tracing_reflection_case', 'ray_tracing_solution_type', 'receive_vectors', 'shower_id', 'time_shower_and_ray', 'travel_distances', 'travel_times', 'triggered', 'triggered_per_event'
-
 
 ### event_group_ids
 shape: (n_events)
