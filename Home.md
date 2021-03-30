@@ -7,7 +7,7 @@ You can also check out the two webinars on [NuRadioMC](https://www-zeuthen.desy.
 
 
 # Installation and dependencies
-Since version 2.0, the NuRadioReco code is part of the NuRadioMC repository. No separate installation of NuRadioReco is required, and any old installation of NuRadioReco needs to be removed from the `$PYTHONPATH` environment variable (or uninstalled if it was installed via pip). 
+Since version 2.0, the NuRadioReco code is part of the NuRadioMC repository. No separate installation of NuRadioReco is required, and any old installation of NuRadioReco needs to be removed from the `$PYTHONPATH` environment variable (or uninstalled if it was installed via pip). For detailed instructions on how to switch to version 2.0 see below. 
 
 If you only want to use NuRadioMC/Reco then you can just install it via pip (follow the quickstart instructions). If you intend to modify/improve NuRadioMC/Reco for your needs, follow the manual installation instructions. 
 
@@ -44,4 +44,25 @@ consider installing the dependencies in a virtual environment or via the additio
 ### Ray tracing speed via a dedicated C implementation
 If you would like to use the [[GSL Speed Boosts |GSL Speed Boosts]], you will need to have a working version of gsl [https://www.gnu.org/software/gsl/](https://www.gnu.org/software/gsl/) installed. This is straightforward both on Mac and Unix. For additional comments please visit the dedicated page. 
 You also need `cython` which you can install via `pip install cython`
+
+# Instructions on how to transition from v1.* to v2.*
+In version 1.* we had NuRadioMC and NuRadioReco in separate github repositories. If you installed things to `~/software` it looked like
+```
+~/software/NuRadioMC/NuRadioMC
+~/software/NuRadioReco/NuRadioReco
+```
+and you added both `~/software/NuRadioMC/` and `~/software/NuRadioReco/` to your `$PYTHONPATH` environment variable so that you could import things as `from NuRadioReco.utilities import units` or `from NuRadioMC.utilities import attenuation`.
+
+Now, with version v2.* _NuRadioReco_ is just a subfolder in the _NuRadioMC_ repository. It looks like:
+```
+~/software/NuRadioMC/NuRadioMC
+~/software/NuRadioMC/NuRadioReco
+```
+now you only need to add `~/software/NuRadioMC/` to your `$PYTHONPATH` environment variable (and you need to delete `~/software/NuRadioReco/` from your `$PYTHONPATH` if you have a previous installation) . All imports will work as before.
+
+So with this change, you will only need to checkout one github repository `git clone https://github.com/nu-radio/NuRadioMC.git` and there will only be one version number, which we now increased to v2.0.0.
+
+For the _NuRadioReco_ only users: _NuRadioReco_ will remain independent of _NuRadioMC_.
+
+Another change for developers is that we reserve the master branch for stable releases (so that users don't accidentally use an in-progress development version). All ongoing developments will be merged to the `develop` branch. From that branch, we will create new releases on a regular basis which then will be merged to the master branch. 
 
