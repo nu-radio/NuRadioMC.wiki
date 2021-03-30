@@ -45,7 +45,7 @@ consider installing the dependencies in a virtual environment or via the additio
 If you would like to use the [[GSL Speed Boosts |GSL Speed Boosts]], you will need to have a working version of gsl [https://www.gnu.org/software/gsl/](https://www.gnu.org/software/gsl/) installed. This is straightforward both on Mac and Unix. For additional comments please visit the dedicated page. 
 You also need `cython` which you can install via `pip install cython`
 
-# Instructions on how to transition from v1.* to v2.*
+## Instructions on how to transition from v1.* to v2.*
 In version 1.* we had NuRadioMC and NuRadioReco in separate github repositories. If you installed things to `~/software` it looked like
 ```
 ~/software/NuRadioMC/NuRadioMC
