@@ -34,16 +34,29 @@ If you installed NuRadioMC with `pip` you can skip the _manual installation_ sec
 
 NuRadioMC requires python 3.6 
 
-### Additional python dependencies
+### Install dependencies
 NuRadioMC/Reco depend on a few python packages that needs to be installed. You can copy-and-paste the following line into your shell to install all dependencies via pip. 
 ```sh
-pip install numpy scipy tinydb>=4.1.1 tinydb-serialization aenum astropy radiotools>=0.2.0 h5py pyyaml peakutils requests
+pip install numpy scipy matplotlib tinydb>=4.1.1 tinydb-serialization aenum astropy radiotools>=0.2.0 h5py pyyaml peakutils requests pymongo dash plotly sphinx
 ```
-consider installing the dependencies in a virtual environment or via the additional `--user` flag (the quickstart instructions for more information). 
+consider installing the dependencies in a virtual environment or via the additional `--user` flag (see the quickstart instructions for more information). 
 
-### Ray tracing speed via a dedicated C implementation
+#### Ray tracing speed via a dedicated C implementation
 If you would like to use the [[GSL Speed Boosts |GSL Speed Boosts]], you will need to have a working version of gsl [https://www.gnu.org/software/gsl/](https://www.gnu.org/software/gsl/) installed. This is straightforward both on Mac and Unix. For additional comments please visit the dedicated page. 
 You also need `cython` which you can install via `pip install cython`
+
+### Install NuRadioMC/Reco
+The first step is download (clone) the NuRadioMC repository. Go into the directory that contains your local software (e.g. `$HOME/software`) and clone the github repository
+```sh
+cd $HOME/software
+git clone https://github.com/nu-radio/NuRadioMC.git
+```
+and add the install location to your python path:
+```sh
+export PYTHONPATH=$HOME/software/NuRadioMC:$PYTHONPATH
+```
+where you need to exchange `$HOME/software` with whatever directory you cloned NuRadioMC into.
+
 
 ## Instructions on how to transition from v1.* to v2.*
 In version 1.* we had NuRadioMC and NuRadioReco in separate github repositories. If you installed things to `~/software` it looked like
