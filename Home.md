@@ -37,7 +37,7 @@ NuRadioMC requires python 3.6
 ### Additional python dependencies
 NuRadioMC/Reco depend on a few python packages that needs to be installed. You can copy-and-paste the following line into your shell to install all dependencies via pip. 
 ```sh
-pip install numpy scipy tinydb>=4.1.1 tinydb-serialization aenum astropy radiotools >=0.2.0 h5py pyyaml peakutils requests
+pip install numpy scipy tinydb>=4.1.1 tinydb-serialization aenum astropy radiotools>=0.2.0 h5py pyyaml peakutils requests
 ```
 consider installing the dependencies in a virtual environment or via the additional `--user` flag (the quickstart instructions for more information). 
 
