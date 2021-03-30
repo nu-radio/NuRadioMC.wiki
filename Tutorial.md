@@ -1,45 +1,9 @@
 # NuRadioMC tutorial
 
-This tutorial guides you through the installation process, the setup of the environment and a full example to simulate an effective volume. 
+This tutorial gives a full example to simulate the effective volume of a high-energy radio neutrino detector.
 
 ## Installation
-The release version of NuRadioMC including all its dependencies can easily installed via pip
-```sh
-pip install NuRadioMC --user
-```
-where you might want to append a `--user` to install it in your home directory. If you installed NuRadioMC with `pip` you can skip the _manual installation_ section. 
-
-### Manually installation
-To use NuRadioMC you actually need four packages
-* NuRadioMC itself
-* [NuRadioReco](https://github.com/nu-radio/NuRadioReco/wiki) which is used for the detector simulation
-* [radiotools](https://github.com/cg-laser/radiotools) a tool package for cosmic-ray and neutrino radio detectors
-* [h5py](https://www.h5py.org) to read hdf5 files.
-
-All three packages are based on Python, so there is no real installation necessary (except to get speedups in the ray tracing by switching to a C implementation which need to be compiles separately. See [here](https://github.com/nu-radio/NuRadioMC/wiki/GSL-Speed-Boosts) for install instructions. But this is no prerequisite but highly recommended because it speeds up the simulation by a factor of 20x.)
-
-The first step is download (clone) the three software packages. So just go into the directory that contains your local software (e.g. `$HOME/software`) and clone the three github repositories
-```sh
-cd $HOME/software
-git clone https://github.com/nu-radio/NuRadioMC.git
-git clone https://github.com/nu-radio/NuRadioReco.git
-git clone https://github.com/cg-laser/radiotools.git
-```
-and make sure that you have all dependencies installed (see [here](https://github.com/nu-radio/NuRadioReco/wiki)  and [here](https://github.com/nu-radio/NuRadioMC/wiki) for details). For most people, just executing the following line will install all required python dependencies
-```sh
-pip install tinydb tinydb-serialization pyyaml
-```
-
-#### Setting up the environment
-Only relevant for manual installation.
-
-So that `NuRadioMC` can find the other packages, we need to add them to the environment variable `$PYTHONPATH`. On a sh/bash shell (I you are using something different you already know how to do it anyway) do:
-```sh
-export PYTHONPATH=$HOME/software/NuRadioMC:$PYTHONPATH
-export PYTHONPATH=$HOME/software/NuRadioReco:$PYTHONPATH
-export PYTHONPATH=$HOME/software/radiotools:$PYTHONPATH
-```
-where you need to exchange `$HOME/software` with whatever directory you chose. 
+See https://github.com/nu-radio/NuRadioMC/wiki#installation-and-dependencies for install instructions.
 
 ## Run an effective volume simulation
 An effective volume simulation consists of the following steps
