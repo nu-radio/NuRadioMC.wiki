@@ -1,7 +1,5 @@
 # Ice model implementation
 
-# Attenuation model implementation
-
 # Available models in NuRadioMC
 ## Simple ice models
 In the table below we can find the different parameters for the simple ice refractive index models available in NuRadioMC. 
