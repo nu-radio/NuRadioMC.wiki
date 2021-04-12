@@ -15,7 +15,9 @@ In the table below we can find the different parameters for the simple ice refra
 
 The models `mooresbay_simple` and `mooresbay_simple_2` also contain a reflective layer at -576 m with a reflection coefficient of 0.82, mimicking the bottom layer of Ross Ice Shelf, in Antarctica. 
 
+
 ## RadioPropa ice models
+
 
 ## Attenuation model
 Besides ice models, NuRadioMC has also three attenuation models available. These models provide attenuation lengths that are depth- and frequency-dependent.
@@ -23,12 +25,17 @@ Besides ice models, NuRadioMC has also three attenuation models available. These
 * [MB1](https://www.cambridge.org/core/journals/journal-of-glaciology/article/radar-absorption-basal-reflection-thickness-and-polarization-measurements-from-the-ross-ice-shelf-antarctica/28AFEB95A33A6FF5CAF613D533355129), for Moore's Bay.
 * [SP1](https://icecube.wisc.edu/~araproject/radio/\#icetabsorption), for South Pole.
 
+
+## Using specific models
 Both the ice model and the attenuation model can be specified in the config file. As an example, if we want to use the `greenland_simple` ice model together with the GL1 attenuation, we have to write on the yaml configuration file:
 ```yaml
 propagation:
     ice_model: greenland_simple
     attenuation_model: GL1
 ```
+
+
+
 # Example script
 The following snippet shows how the ice properties can be retrieved from NuRadioMC for an independent analysis.
 ```python
