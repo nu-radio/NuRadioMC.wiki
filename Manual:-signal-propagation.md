@@ -1,7 +1,8 @@
 # Propagation module
 The **SignalProp** is the module of NuRadioMC that handles the propagation of the generated signal of the shower to the channels in the detector. It takes care of the ray tracing and the attenuation of the signal, which depend on the ice model and attenuation model used. The configuration of the module is specified in the `config.yaml` file under `propagation` with the following attributes:
 * module: [string] the ray tracing method to use
-* ice_module: [string] the description of the refractive index of the ice and all its special effects
+* [ice_model](https://github.com/nu-radio/NuRadioMC/wiki/Manual:-ice-&-attenuation-models#available-models-in-nuradiomc): [string] the description of the refractive index of the ice and all its special effects
+* [attenuation_model](https://github.com/nu-radio/NuRadioMC/wiki/Manual:-ice-&-attenuation-models#attenuation-model) : [string] the description of the attenuation of the ice
 * attenuation_ice: [boolean] whether the attenuation due to the propagation through the ice should be applied. Note: The 1/R amplitude scaling will be applied in either case.
 * n_freq: [int] the number of frequencies where the attenuation length is calculated for. The remaining frequencies will be determined from a linear interpolation between the reference frequencies. The reference frequencies are equally spaced over the complete frequency range.
 * focusing: [boolean] whether the focusing effect should be applied.
