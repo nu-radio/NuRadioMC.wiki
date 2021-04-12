@@ -43,3 +43,5 @@ RadioPropa is a modular ray tracing code that solves the eikonal equation for a 
 
 
 For now, this method can be used for a refractive index with any profile depending on the depth (only z, no x or y dependence) in the ice and some additional features like discontinuities or reflective/transmissive layers. In the future, more effect and the handling of more complex profiles will become available.
+
+# Ice models
