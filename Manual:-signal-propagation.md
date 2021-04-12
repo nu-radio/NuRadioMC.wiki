@@ -34,7 +34,7 @@ The analytical ray tracer is a method that can only handle ice models with refra
 
 [insert image]
 
-## RadioPropa ray tracer (numerical)
+## RadioPropa numerical ray tracer (in development)
 For ice models other then the simple ones, one need a numerical ray tracer which is provided by the RadioPropa method. This method uses the RadioPropa package which is written in c++. Information on the installation of RadioPropa can found on https://github.com/nu-radio/RadioPropa. The module name for this method is `radiopropa`.
 
 RadioPropa is a modular ray tracing code that solves the eikonal equation for a ray fired at a certain place in a certain direction using a Runge-Kutta method in arbitrary refractivity fields. The implemented NuRadio ray tracer uses this to scan a certain section of the ice in a iterative manner to see whether a channel will be hit or not as shown below
