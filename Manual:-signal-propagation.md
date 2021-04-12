@@ -30,6 +30,16 @@ propagation:
 One has to keep in mind that it is possible some methods only work using specific classes of ice models.
 
 ## Analytical ray tracer
-The analytical ray tracer is a method that can only handle ice models with refractive index with a exponential profile depending on the depth in the ice, the so called *simple* ice models. The module name for this method is `analytic`.
+The analytical ray tracer is a method that can only handle ice models with refractive index with an exponential profile depending on the depth in the ice, the so called *simple* ice models. The module name for this method is `analytic`. The analytic method is implemented in both python but also in c++ for more rapid solving which will automatically be used when all dependencies are available on the users machine. Below you'll find an overview of the mathematics and  an example of the possible rays.
+
+[insert image]
 
 ## RadioPropa ray tracer (numerical)
+For ice models other then the simple ones, one need a numerical ray tracer which is provided by the RadioPropa method. This method uses the RadioPropa package which is written in c++. Information on the installation of RadioPropa can found on https://github.com/nu-radio/RadioPropa. The module name for this method is `radiopropa`.
+
+RadioPropa is a modular ray tracing code that solves the eikonal equation for a ray fired at a certain place in a certain direction using a Runge-Kutta method in arbitrary refractivity fields. The implemented NuRadio ray tracer uses this to scan a certain section of the ice in a iterative manner to see whether a channel will be hit or not as shown below
+
+[insert image]
+
+
+For now, this method can be used for a refractive index with any profile depending on the depth (only z, no x or y dependence) in the ice and some additional features like discontinuities or reflective/transmissive layers. In the future, more effect and the handling of more complex profiles will become available.
