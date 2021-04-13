@@ -1,4 +1,46 @@
 # Ice model implementation
+Ice models are the object in NuRadioMC that holds all the information of the ice needed to calculate the trajectory, namely: the refractive index at all the relevant points in space, boundary conditions and other special features that determine the ice medium. It can be found in the **utilities** module under `medium.py` and `medium_base.py`. 
+
+## The IceModel and IceModel_Simple class
+`medium_base.py` holds the framework of which all the specific ice models depends. The most basic class of ice models is the `IceModel` from which all final models should inherit directly or via some daughter classes. It represents a planar medium with a top and bottom boundary and in between a refractive index. A reflective bottom layer may be added as well.
+
+```python
+class IceModel():
+    def __init__(self,z_airBoundary=0*units.meter,z_bottom=None):
+        self.z_airBoundary = z_airBoundary
+        self.z_bottom = z_bottom
+
+    def add_reflective_bottom(self,refl_z,refl_coef,refl_phase_shift):
+        self.reflection = refl_z
+        self.reflection_coefficient = refl_coef
+        self.reflection_phase_shift = refl_phase_shift
+
+    def get_index_of_refraction(self,position):
+        return index_of_refraction_at_position
+
+    def get_average_index_of_refraction(self,position1,position2):
+        return average_index_of_refraction_between_position1_and_position2
+
+    def get_gradient_of_index_of_refraction(self, position):
+        return gradient_index_of_refraction_at_position
+```
+Besides this basic class, `medium_base` also holds already a daughter class `IceModel_Simple`. This class can be use to build a so called simple ice model which is a model with a planar geometry and a refractive index with an exponential profile depending on the depth in the ice. Mathematically this translates in:
+
+n(z) = n<sub>ice</sub> - &Delta;ne<sup>z/z<sub>0</sub></sup>
+
+where z is the depth and n<sub>ice</sub>, &Delta;n, z<sub>0</sub> are the parameters of the model. As an example of how to implement a specific simple ice model into  `medium.py`is illustrated below with the help of the `greenland_simple` ice model.
+
+```python
+class greenland_simple(IceModel_Simple):
+    def __init__(self):
+        # from C. Deaconu, fit to data from Hawley '08, Alley '88
+        # rho(z) = 917 - 602 * exp (-z/37.25), using n = 1 + 0.78 rho(z)/rho_0
+        super().__init__(
+            z_bottom = -3000*units.meter, 
+            n_ice = 1.78, 
+            z_0 = 37.25*units.meter, 
+            delta_n = 0.51)
+```
 
 # Available models in NuRadioMC
 ## Simple ice models
