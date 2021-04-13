@@ -91,54 +91,7 @@ class IceModel_Simple():
                                          z_shift=self.z_shift*RP.meter/units.meter)
         return RadioPropaIceWrapper(self,scalar_field)
 ```
- An example of the implementation of a non-simple model if given by `greenland_firn` in `medium.py`. This model is completely depends on an implementation through RadioPropa because it can only be used with RadioPropa.
-```python
-import radiopropa as RP
-
-class greenland_firn(IceModel):
-    def __init__(self):
-        super().__init__(z_bottom = -3000*units.meter)
-        self.z_firn = -14.9*units.meter
-        
-        self._scalarfield = RP.IceModel_Firn(
-            z_surface = self.z_airBoundary*RP.meter/units.meter,
-            z_firn = self.z_firn*RP.meter/units.meter, 
-            n_ice = 1.775,  
-            delta_n = 0.310,  
-            z_0 = 40.9*RP.meter,
-            z_shift = -14.9*RP.meter,
-            n_ice_firn = 1.775,
-            delta_n_firn = 0.502, 
-            z_0_firn = 30.8*RP.meter,
-            z_shift_firn = 0.*RP.meter)
-
-    def get_index_of_refraction(self,position):
-        position = RP.Vector3d(*(position*RP.meter/units.meter))
-        return self._scalarfield.getValue(position)
-
-    def get_average_index_of_refraction(self,position1,position2):
-        position1 = RP.Vector3d(*(position1*RP.meter/units.meter))
-        position2 = RP.Vector3d(*(position2*RP.meter/units.meter))
-        return self._scalarfield.getAverageValue(position1,position2)
-
-
-    def get_gradient_of_index_of_refraction(self, position):
-        pos = RP.Vector3d(*(position*RP.meter/units.meter))
-        return self._scalarfield.getGradient(pos) * (1/(units.meter/RP.meter))
-
-    
-    def get_ice_model_radiopropa(self):
-        ice = RadioPropaIceWrapper(self,self._scalarfield)
-        firn_boundary_pos = RP.Vector3d(0,0,self.z_firn*(RP.meter/units.meter))
-        step = RP.Vector3d(0,0,1e-9*RP.meter)
-        firn_boundary = RP.Discontinuity(RP.Plane(firn_boundary_pos, RP.Vector3d(0,0,1)), 
-                        self._scalarfield.getValue(firn_boundary_pos-step),
-                        self._scalarfield.getValue(firn_boundary_pos+step))
-        ice.add_module('firn boudary',firn_boundary)
-        return ice
-```
-
-
+An example of the implementation of a non-simple model if given by `greenland_firn` in `medium.py`. This model completely depends on an implementation through RadioPropa because it can only be used with RadioPropa.
 
 
 # Available models in NuRadioMC
@@ -158,10 +111,10 @@ The models `mooresbay_simple` and `mooresbay_simple_2` also contain a reflective
 
 
 ## RadioPropa ice models
-
+Besides the simple ice models above, there is also one other ice model implemented: [`greenland_firn`](https://arxiv.org/abs/1805.12576)
 
 ## Attenuation model
-Besides ice models, NuRadioMC has also three attenuation models available. These models provide attenuation lengths that are depth- and frequency-dependent.
+NuRadioMC has also three attenuation models available. These models provide attenuation lengths that are depth- and frequency-dependent.
 * [GL1](https://www.cambridge.org/core/journals/journal-of-glaciology/article/an-in-situ-measurement-of-the-radiofrequency-attenuation-in-ice-at-summit-station-greenland/69FBB917D29DD43EE4DCDCC3EC21EA9F), for Greenland.
 * [MB1](https://www.cambridge.org/core/journals/journal-of-glaciology/article/radar-absorption-basal-reflection-thickness-and-polarization-measurements-from-the-ross-ice-shelf-antarctica/28AFEB95A33A6FF5CAF613D533355129), for Moore's Bay.
 * [SP1](https://icecube.wisc.edu/~araproject/radio/\#icetabsorption), for South Pole.
