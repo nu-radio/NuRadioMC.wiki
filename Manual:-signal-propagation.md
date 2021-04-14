@@ -1,5 +1,5 @@
 # Propagation module
-The modules for the raytracing are stored in the folder **SignalProp**. It takes care of the ray tracing and the attenuation of the signal, which depend on the ice model and attenuation model used. The configuration of the raytracing and propagation effects are specified in the `config.yaml` file under `propagation` with the following attributes:
+The modules for the raytracing are stored in the folder **SignalProp**. All the propagation effects (attenuation, focussing) are also taken account for in the raytracer module itself. The configuration of the raytracing and propagation effects are specified in the `config.yaml` file under `propagation` with the following attributes:
 * [module](https://github.com/nu-radio/NuRadioMC/wiki/Manual:-signal-propagation#ray-tracing): [string] the ray tracing method to use
 * [ice_model](https://github.com/nu-radio/NuRadioMC/wiki/Manual:-ice-&-attenuation-models#available-models-in-nuradiomc): [string] the description of the refractive index of the ice and all its special effects
 * [attenuation_model](https://github.com/nu-radio/NuRadioMC/wiki/Manual:-ice-&-attenuation-models#attenuation-model) : [string] the description of the attenuation of the ice
@@ -21,6 +21,8 @@ propagation:
   focusing_limit: 2
   n_reflections: 0
 ```
+
+How to implement new ice-models and information on all the available ice-models and attenuation models can be found in 
 
 # Ray tracing
 Ray tracing is the module to calculate the trajectory of the emitted radiaton. Depending on the ice model one wants to use, the user can specify which ray tracer method should be used by NuRadioMC. This can be done in the `config.yaml` file by setting the propagation module to the desired module name.
@@ -61,7 +63,7 @@ python setup.py build_ext --inplace
 For ice models other then the simple ones, one need a numerical ray tracer which is provided by the RadioPropa method. This method uses the RadioPropa package which is written in c++. Information on the installation of RadioPropa can found on https://github.com/nu-radio/RadioPropa. The module name for this method is `radiopropa`.
 ```yaml
 propagation:
-  module: analytic
+  module: radiopropa
 ```
 
 RadioPropa is a modular ray tracing code that solves the eikonal equation for a ray fired at a certain place in a certain direction using a Runge-Kutta method in arbitrary refractivity fields. The implemented NuRadio ray tracer uses this to scan a certain section of the ice in a iterative manner to see whether a channel will be hit or not as shown below
