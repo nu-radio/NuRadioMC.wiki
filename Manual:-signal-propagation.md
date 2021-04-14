@@ -22,7 +22,7 @@ propagation:
   n_reflections: 0
 ```
 
-How to implement new ice-models and information on all the available ice-models and attenuation models can be found in 
+How to implement new ice-models and information on all the available ice-models and attenuation models can be found in https://github.com/nu-radio/NuRadioMC/wiki/Manual:-ice-&-attenuation-models. 
 
 # Ray tracing
 Ray tracing is the module to calculate the trajectory of the emitted radiaton. Depending on the ice model one wants to use, the user can specify which ray tracer method should be used by NuRadioMC. This can be done in the `config.yaml` file by setting the propagation module to the desired module name.
