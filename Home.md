@@ -79,17 +79,18 @@ For the _NuRadioReco_ only users: _NuRadioReco_ will remain independent of _NuRa
 
 Another change for developers is that we reserve the master branch for stable releases (so that users don't accidentally use an in-progress development version). All ongoing developments will be merged to the `develop` branch. From that branch, we will create new releases on a regular basis which then will be merged to the master branch. 
 
-There has also been a slight change in the way the ray-tracer is initialised. In v1.* _NuRadioReco_ we transferred the start and end `(x1 and x2)` position like this to the ray-tracer:
+There has also been a slight change in the way the ray-tracer is initialised. In v1.* _NuRadioReco_ we transferred the start and end vector `(x1 and x2)` position like this to the ray-tracer:
 ```
 from NuRadioMC.SignalProp import propagation
 prop = propagation.get_propagation_module('analytic')
 rays = prop(x1, x2, ice, attenuation_model)
 rays.find_solution()
 ```
-With v2.* _NuRadioReco_ the positions are transferred in 'find_solution()':
+With v2.* _NuRadioReco_ the positions are transferred in 'set_start_and_end_point()':
 ```
 from NuRadioMC.SignalProp import propagation
 prop = propagation.get_propagation_module('analytic')
 rays = prop(ice, attenuation_model)
-rays.find_solution(x1, x2)
+rays.set_start_and_end_point(x1,x2)
+rays.find_solution()
 ```
