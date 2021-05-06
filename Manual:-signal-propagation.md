@@ -1,5 +1,4 @@
-Propagation module
-===========
+#Propagation module
 The modules for the raytracing are stored in the folder **SignalProp**. All the propagation effects (attenuation, focussing) are also taken account for in the raytracer module itself. The configuration of the raytracing and propagation effects are specified in the `config.yaml` file under `propagation` with the following attributes:
   * [module](https://github.com/nu-radio/NuRadioMC/wiki/Manual:-signal-propagation#ray-tracing): [string] the ray tracing method to use
   * [ice_model](https://github.com/nu-radio/NuRadioMC/wiki/Manual:-ice-&-attenuation-models#available-models-in-nuradiomc): [string] the description of the refractive index of the ice and all its special effects
@@ -11,7 +10,7 @@ The modules for the raytracing are stored in the folder **SignalProp**. All the 
   * n_reflections: [int] the maximum number of reflections off a reflective layer at the bottom of the ice layer
 
 Below you find the **default settings** of the **config file**.
-.. code-block:: yaml
+``` yaml
   propagation:
     module: analytic
     ice_model: southpole_2015
@@ -21,20 +20,18 @@ Below you find the **default settings** of the **config file**.
     focusing: False
     focusing_limit: 2
     n_reflections: 0
-
+```
 How to implement new ice-models and information on all the available ice-models and attenuation models can be found in https://github.com/nu-radio/NuRadioMC/wiki/Manual:-ice-&-attenuation-models. 
 
-Ray tracing
-==========
+#Ray tracing
 Ray tracing is the module to calculate the trajectory of the emitted radiaton. Depending on the ice model one wants to use, the user can specify which ray tracer method should be used by NuRadioMC. This can be done in the `config.yaml` file by setting the propagation module to the desired module name.
-.. code-block:: yaml
+``` yaml
   propagation:
     module: [module name]
-
+```
 One has to keep in mind that it is possible some methods only work using specific classes of ice models.
 
-Analytical ray tracer
-----------
+##Analytical ray tracer
 The analytical ray tracer of NuRadioMC is a method that can only handle the so called *simple* ice models. Simple ice models are media with a planar geometry and a refractive index with an exponential profile depending on the depth in the ice. The module name to be used in the config file for this method is `analytic`. The analytic method is implemented in both python but also in c++ for more rapid solving which will automatically be used when all dependencies are available on the users machine. Below you'll find an overview of the mathematics and an example of the possible rays. The details of this method can be found in the [NuRadioMC paper](http://dx.doi.org/10.1140/epjc/s10052-020-7612-8).
 
 Take the following ice model:
@@ -51,33 +48,32 @@ y(z) = &#xb1; z<sub>0</sub> (n<sup>2</sup><sub>ice</sub> C<sub>0</sub><sup>2</su
 where y is the horizontal coordinate, &gamma; = &Delta;ne<sup>z/z<sub>0</sub></sup>, b = 2n<sub>ice</sub>, and d = n<sub>ice</sub><sup>2</sup> - C<sub>0</sub><sup>-2</sup>. C<sub>0</sub> is an integration constant related to the angle at launch position and C<sub>1</sub>  is another integration constant that gives the starting point.
 
 The ray path can be expressed in closed form, as well as the travel time and the path length. However, the calculation of the frequency-dependent attenuation length must be done numerically. To that effect, a C++ version of the code has been implemented, which is called from Python. If the user doesn't have this C++ extension compiled, the code tries to compile it itself, for which the user must have specified the GSLDIR variable, and this must be pointing to the GNU Scientific Library directory.
-.. code-block:: bash
+``` bash
   export GSLDIR=/path/to/my/GNU_Scientific_Library
+```
 
 Once GSLDIR is configured, the user can also compile it by hand executing the following instruction in the  SignalProp/CPPAnalyticRayTracing folder:
-.. code-block:: bash
+``` bash
   python setup.py build_ext --inplace
+```
 
-
-RadioPropa numerical ray tracer (in development)
-----------
+##RadioPropa numerical ray tracer (in development)
 For ice models other then the simple ones, one need a numerical ray tracer which is provided by the RadioPropa method. This method uses the RadioPropa package which is written in c++. Information on the installation of RadioPropa can found on https://github.com/nu-radio/RadioPropa. The module name for this method is `radiopropa`.
-.. code-block:: yaml
+``` yaml
   propagation:
     module: radiopropa
+```
 
 RadioPropa is a modular ray tracing code that solves the eikonal equation for a ray fired at a certain place in a certain direction using a Runge-Kutta method in arbitrary refractivity fields. The implemented NuRadio ray tracer uses this to scan a certain section of the ice in a iterative manner to see whether a channel will be hit or not as shown below
 
 For now, this method can be used for a refractive index with any profile depending on the depth (only z, no x or y dependence) in the ice and some additional features like discontinuities or reflective/transmissive layers. In the future, more effect and the handling of more complex profiles will become available.
 
-Example scripts
-==========
-How to calculate an analytic ray path
-----------
+#Example scripts
+##How to calculate an analytic ray path
 
 The following code shows how to perform a analytic ray tracing and extract information on the solutions, such as trajectory, travel time, or attenuation.
 
-.. code-block:: Python
+``` python
   from NuRadioMC.SignalProp import propagation
   from NuRadioMC.SignalProp.analyticraytracing import solution_types, ray_tracing_2D
   from NuRadioMC.utilities import medium
@@ -153,12 +149,12 @@ The following code shows how to perform a analytic ray tracing and extract infor
   plt.ylim((0,1))
   plt.legend()
   plt.show()
+```
 
-How to calculate an radiopropa ray path
-----------
+##How to calculate an radiopropa ray path
 The following code shows how to perform a ray tracing and extract  information on the solutions, such as trajectory, travel time, or attenuation.
 
-.. code-block:: Python
+``` python
   from NuRadioMC.SignalProp import propagation
   from NuRadioMC.SignalProp.simple_radiopropa_tracer import solution_types, ray_tracing
   from NuRadioMC.utilities import medium
@@ -231,3 +227,4 @@ The following code shows how to perform a ray tracing and extract  information o
   plt.ylim((0,1))
   plt.legend()
   plt.show()
+```
