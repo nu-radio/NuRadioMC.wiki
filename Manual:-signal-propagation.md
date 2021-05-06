@@ -1,4 +1,4 @@
-#Propagation module
+# Propagation module
 The modules for the raytracing are stored in the folder **SignalProp**. All the propagation effects (attenuation, focussing) are also taken account for in the raytracer module itself. The configuration of the raytracing and propagation effects are specified in the `config.yaml` file under `propagation` with the following attributes:
   * [module](https://github.com/nu-radio/NuRadioMC/wiki/Manual:-signal-propagation#ray-tracing): [string] the ray tracing method to use
   * [ice_model](https://github.com/nu-radio/NuRadioMC/wiki/Manual:-ice-&-attenuation-models#available-models-in-nuradiomc): [string] the description of the refractive index of the ice and all its special effects
@@ -23,7 +23,7 @@ Below you find the **default settings** of the **config file**.
 ```
 How to implement new ice-models and information on all the available ice-models and attenuation models can be found in https://github.com/nu-radio/NuRadioMC/wiki/Manual:-ice-&-attenuation-models. 
 
-#Ray tracing
+# Ray tracing
 Ray tracing is the module to calculate the trajectory of the emitted radiaton. Depending on the ice model one wants to use, the user can specify which ray tracer method should be used by NuRadioMC. This can be done in the `config.yaml` file by setting the propagation module to the desired module name.
 ``` yaml
   propagation:
@@ -31,7 +31,7 @@ Ray tracing is the module to calculate the trajectory of the emitted radiaton. D
 ```
 One has to keep in mind that it is possible some methods only work using specific classes of ice models.
 
-##Analytical ray tracer
+## Analytical ray tracer
 The analytical ray tracer of NuRadioMC is a method that can only handle the so called *simple* ice models. Simple ice models are media with a planar geometry and a refractive index with an exponential profile depending on the depth in the ice. The module name to be used in the config file for this method is `analytic`. The analytic method is implemented in both python but also in c++ for more rapid solving which will automatically be used when all dependencies are available on the users machine. Below you'll find an overview of the mathematics and an example of the possible rays. The details of this method can be found in the [NuRadioMC paper](http://dx.doi.org/10.1140/epjc/s10052-020-7612-8).
 
 Take the following ice model:
@@ -57,7 +57,7 @@ Once GSLDIR is configured, the user can also compile it by hand executing the fo
   python setup.py build_ext --inplace
 ```
 
-##RadioPropa numerical ray tracer (in development)
+## RadioPropa numerical ray tracer (in development)
 For ice models other then the simple ones, one need a numerical ray tracer which is provided by the RadioPropa method. This method uses the RadioPropa package which is written in c++. Information on the installation of RadioPropa can found on https://github.com/nu-radio/RadioPropa. The module name for this method is `radiopropa`.
 ``` yaml
   propagation:
@@ -68,8 +68,8 @@ RadioPropa is a modular ray tracing code that solves the eikonal equation for a 
 
 For now, this method can be used for a refractive index with any profile depending on the depth (only z, no x or y dependence) in the ice and some additional features like discontinuities or reflective/transmissive layers. In the future, more effect and the handling of more complex profiles will become available.
 
-#Example scripts
-##How to calculate an analytic ray path
+# Example scripts
+## How to calculate an analytic ray path
 
 The following code shows how to perform a analytic ray tracing and extract information on the solutions, such as trajectory, travel time, or attenuation.
 
@@ -151,7 +151,7 @@ The following code shows how to perform a analytic ray tracing and extract infor
   plt.show()
 ```
 
-##How to calculate an radiopropa ray path
+## How to calculate an radiopropa ray path
 The following code shows how to perform a ray tracing and extract  information on the solutions, such as trajectory, travel time, or attenuation.
 
 ``` python
