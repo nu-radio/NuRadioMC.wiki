@@ -13,7 +13,8 @@ If you only want to use NuRadioMC/Reco then you can just install it via pip (fol
 
 ## quickstart
 The release version of NuRadioMC/Reco including all its dependencies can easily installed via pip.
-WARNING: this will install version 1.*. To obtain version 2.* please follow the manual installation instructions. 
+
+WARNING: this will install version 1.\*. To obtain version 2.\* please follow the manual installation instructions. 
 
 ```sh
 pip install NuRadioMC
