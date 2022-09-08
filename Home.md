@@ -1,9 +1,10 @@
-# UPDATE
+# Current documentation
 The NuRadioMC documentation has **moved**! You can find the current documentation at [nu-radio.github.io/NuRadioMC/main.html](https://nu-radio.github.io/NuRadioMC/main.html). Installation instructions, tutorials and manuals can all be found there.
 
 If you would like to contribute to improving the documentation, please read [this](https://nu-radio.github.io/NuRadioMC/Introduction/pages/contributing.html#writing-additional-documentation) and submit your documentation through pull requests.
 
-###
+---
+
 Welcome to the NuRadioMC wiki!
 
 If you are new to NuRadioMC check out our [tutorial](https://github.com/nu-radio/NuRadioMC/wiki/Tutorial) as well as [Example2](https://github.com/nu-radio/NuRadioMC/wiki/Example:-D'n'R-analysis) and [Example3](https://github.com/nu-radio/NuRadioMC/wiki/Example:-Multi-station-coincidences) for ways to use NuRadioMC.
